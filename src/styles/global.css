@@ -73,17 +73,25 @@ section{padding-block:56px}
 .hero{background:linear-gradient(180deg,var(--bg) 0%,var(--mist) 100%);padding-block:64px 40px}
 .hero .wrap{display:grid;gap:28px}
 .hero-text{display:grid;gap:28px;min-width:0}
-.hero-photo{display:none;margin:0}
-.hero-photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:24px;background:var(--line);box-shadow:0 22px 44px -28px rgba(22,48,79,.5)}
-.hero-me{margin:0}
-.hero-me img{display:block;width:100%;max-width:520px;height:auto;aspect-ratio:4/5;max-height:72svh;object-fit:cover;object-position:50% 22%;border-radius:20px;background:var(--line);box-shadow:0 18px 36px -24px rgba(22,48,79,.5)}
 .hero-intro{display:grid;gap:12px}
 .hero-intro .lead{text-wrap:pretty}
-@media (min-width:900px){
-  .hero .wrap{grid-template-columns:minmax(0,1fr) 340px;align-items:center;column-gap:64px}
-  .hero-photo{display:block}
-  .hero-me{display:none}
+/* Strona główna: zdjęcie u góry na całą szerokość, miękko przechodzi w tło, znak marki na łączeniu (jak okładka „Przedstawienie”) */
+.hero.hero-gora{padding-top:0}
+.hero-top{position:relative;margin:0 auto;max-width:1240px}
+.hero-top>img:first-child{display:block;width:100%;height:clamp(300px,58vw,520px);object-fit:cover;object-position:50% 30%;
+  -webkit-mask-image:linear-gradient(180deg,#000 68%,transparent);mask-image:linear-gradient(180deg,#000 68%,transparent)}
+@media (min-width:1000px){
+  .hero-top>img:first-child{
+    -webkit-mask-image:linear-gradient(180deg,#000 68%,transparent),linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);
+    mask-image:linear-gradient(180deg,#000 68%,transparent),linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);
+    -webkit-mask-composite:source-in;mask-composite:intersect}
 }
+.hero-mark{position:absolute;left:50%;bottom:-8px;width:64px;height:64px;transform:translateX(-50%);border-radius:50%;box-shadow:0 10px 24px -12px rgba(22,48,79,.6)}
+.hero-gora .wrap{padding-top:44px}
+.hero-gora .hero-text{justify-items:center;text-align:center}
+.hero-gora .hero-intro{max-width:640px}
+.hero-gora .btns,.hero-gora .meta{justify-content:center}
+.hero-gora .hero-wave{margin-inline:auto}
 .hero h1{font-size:clamp(1.95rem,5.2vw,3.6rem)}
 .hero .lead{font-size:clamp(1rem,1.3vw,1.08rem);color:var(--ink)}
 .hero .meta{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:.92rem;color:var(--muted)}
