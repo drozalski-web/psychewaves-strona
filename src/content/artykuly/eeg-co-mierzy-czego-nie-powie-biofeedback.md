@@ -1,5 +1,5 @@
 ---
-tytul: "Co mierzy EEG, a czego nie powie biofeedback"
+tytul: "Fale mózgowe bez obietnic: co naprawdę widać w EEG"
 zajawka: "EEG to prawdziwe okno na pracę mózgu, ale bardzo zamglone. Sprawdzamy, co naprawdę widać w zapisie fal, czy „mapa mózgu” może coś zdiagnozować i co pokazują najlepsze badania nad treningiem fal mózgowych."
 kategoria: "EEG i biofeedback"
 data: 2026-11-27
