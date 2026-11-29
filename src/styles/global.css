@@ -103,8 +103,8 @@ section{padding-block:56px}
 /* Tematy */
 .topics{display:grid;grid-template-columns:minmax(0,1fr);gap:0 40px;margin-top:28px}
 /* Tablet: 2 kolumny, ostatni temat na pełną szerokość. Komputer: 3 + 2 bez pustej kratki. */
-@media (min-width:640px){.topics{grid-template-columns:repeat(2,minmax(0,1fr))}.topic:last-child{grid-column:1/-1}}
-@media (min-width:960px){.topics{grid-template-columns:repeat(6,minmax(0,1fr))}.topic{grid-column:span 2}.topic:nth-child(n+4){grid-column:span 3}}
+/* 4 tematy: 2 × 2 od tabletu wzwyż */
+@media (min-width:640px){.topics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .topic{padding:22px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;align-items:center}
 .topic .tag{width:30px;height:auto;display:block}
 .topic h3{font-size:1.35rem}
