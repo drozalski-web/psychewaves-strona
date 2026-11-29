@@ -13,24 +13,18 @@ const warianty = [
   ['/placebo/front.webp', 469, 613, 'Placebo w czapce EEG, bez ubrania', 'Domyślny', 'W postach, rolkach, na stronie i w Placebo Junior. Tylko ta wersja pojawia się przy trudnych tematach.'],
   ['/placebo/fartuch/front-fartuch.webp', 469, 614, 'Placebo w fartuchu laboratoryjnym z plakietką', 'W fartuchu', 'Przy badaniach i nauce: warsztaty, prezentacje, współprace. Nigdy przy trudnych tematach, bo fartuch sugeruje uprawnienia, których Placebo (ani ja) nie ma.'],
 ];
-const role = [
-  ['EEG i biofeedback', 'Pełna rola', 'Jego dom. Sprawdza obietnice cudów i pokazuje, co pomiar mózgu mówi, a czego nie mówi.'],
-  ['ADHD', 'Lekko', 'Weryfikuje mity i nagłówki typu „każdy ma ADHD”. Nie żartuje z objawów.'],
-  ['Relacje', 'Lekko', 'Sprawdza pop-psychologię: quizy stylów przywiązania, etykietowanie ex.'],
-  ['Uzależnienia i chemseks', 'Poważnie', 'Tylko poważna, życzliwa mina albo wcale. Bez żartów i zawsze z numerami pomocy.'],
-  ['Borderline, zaburzenia afektywne, psychoza', 'Raczej wcale', 'Najwyżej poważny znaczek przy poziomie pewności.'],
-];
 const zasady = [
-  ['Pyta o źródła', 'Jego hasło to „Skąd to wiemy?”. Pojawia się przy ocenie pewności: wiemy, badania sugerują czy hipoteza.'],
-  ['Żartuje z błędów myślenia', 'Z mitów, skrótów i zbyt pewnych nagłówków. Nigdy z osób, ich objawów ani ich kryzysów.'],
-  ['Ucisza się, gdy robi się ciężko', 'Przy tematach kryzysu, przemocy i uzależnień pojawia się tylko w poważnej, życzliwej wersji albo wcale.'],
+  ['Asystent przy każdym temacie', 'Pojawia się przy tezach, poziomie pewności (wiemy, badania sugerują, hipoteza) i źródłach. Także przy uzależnieniach, chemseksie, seksualności i zaburzeniach psychicznych, bo tam rzetelność jest najważniejsza.'],
+  ['Sceptyczny wobec twierdzeń, nie ludzi', 'Unosi brew przy mitach, skrótach i zbyt pewnych nagłówkach. Nigdy nie żartuje z osób, ich objawów ani kryzysów.'],
+  ['Cichnie przy cudzym cierpieniu', 'W kadrach o objawach, kryzysie, przemocy czy przedawkowaniu i przy numerach pomocy jest tylko w poważnej, życzliwej wersji albo wcale.'],
+  ['Nie udaje specjalisty', 'Nie stawia diagnoz i nie daje porad. Pyta o dowody, tak jak ja.'],
 ];
 ---
-<Base tytul="Placebo" opis="Placebo: szczur w czapce EEG, który przy każdej tezie z psychologii pyta „skąd to wiemy?”. Przewodnik po dowodach w Psyche Waves.">
+<Base tytul="Placebo" opis="Placebo: szczur w czapce EEG, który przy każdej tezie z psychologii pyta „skąd to wiemy?”. Mój asystent od dowodów w Psyche Waves.">
   <section class="hero">
     <div class="wrap pl-hero">
       <div class="pl-hero-text">
-        <p class="eyebrow">Przewodnik po dowodach</p>
+        <p class="eyebrow">Mój asystent od dowodów</p>
         <h1>Poznaj Placebo</h1>
         <p class="lead">Placebo to szczur, który słyszał już wszystko: „działa, bo to czuję”, „naukowcy to ukrywają”, „sprawdziłem na sobie”. Mówi mało, patrzy sceptycznie i na wszystko odpowiada jednym pytaniem: <strong class="nb">„Skąd&nbsp;to&nbsp;wiemy?”</strong></p>
         <div class="btns">
@@ -50,24 +44,8 @@ const zasady = [
       <h2 class="h-sec">Kontrola jakości dla psychoedukacji</h2>
       <div class="about-text" style="margin-top:16px">
         <p>Efekt placebo to jedno z najlepiej znanych zjawisk w badaniach: samo oczekiwanie poprawy potrafi zmienić to, jak się czujemy. Dlatego dobre badania mają grupę kontrolną. Placebo przypomina, że „zadziałało u mnie” to jeszcze nie dowód.</p>
-        <p>W Psyche Waves pilnuje poziomu pewności (Wiemy, Badania sugerują, Hipoteza) i sprawdza nagłówki, zanim zrobią to za mnie komentarze. Czapka EEG to ukłon w stronę tematu, który lubię najbardziej: co da się zmierzyć w mózgu, a czego nie da się z tego wywnioskować.</p>
+        <p>W Psyche Waves jest moim asystentem: pilnuje poziomu pewności (Wiemy, Badania sugerują, Hipoteza) i sprawdza nagłówki, zanim zrobią to za mnie komentarze. Czapka EEG to ukłon w stronę tematu, który również jest w obszarze moich zainteresowań: co da się zmierzyć w mózgu, a czego nie da się z tego wywnioskować.</p>
       </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="tight">
-    <div class="wrap">
-      <p class="eyebrow">W moich tematach</p>
-      <h2 class="h-sec">Gdzie się pojawia, a gdzie milczy</h2>
-      <div class="roles">
-        {role.map(([t, poz, o]) => (
-          <div class="role">
-            <h3>{t}</h3>
-            <span class={`lvl ${poz === 'Poważnie' || poz === 'Raczej wcale' ? '' : 'k'}`}>{poz}</span>
-            {o && <p>{o}</p>}
-          </div>
-        ))}
       </div>
     </div>
   </section>
