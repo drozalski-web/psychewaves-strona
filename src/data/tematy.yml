@@ -8,49 +8,56 @@
   tytul: "Chemseks: rozmowa bez oceniania"
   kategoria: "Uzależnienia · redukcja szkód"
 
-- id: eeg-biofeedback
-  tytul: "Co mierzy EEG, a czego nie powie biofeedback"
-  kategoria: "EEG i biofeedback"
-
-- id: urojenia-przesladowcze
-  tytul: "„Ktoś mnie śledzi”: kiedy lęk zamienia się w przekonanie"
-  kategoria: "Zaburzenia psychiczne · psychoza i urojenia"
+- id: nawrot
+  tytul: "Nawrót to nie porażka: jak działa w uzależnieniu"
+  kategoria: "Uzależnienia"
 
 - id: paranoja-po-substancjach
   tytul: "Paranoja po substancjach: amfetamina, kokaina, THC, alkohol"
   kategoria: "Uzależnienia · psychoza"
 
-- id: psychoza-ptsd-depresja
-  tytul: "Gdy trauma i depresja widzą zagrożenie: objawy psychotyczne w PTSD i depresji"
-  kategoria: "Zaburzenia psychiczne · psychoza"
+- id: wstyd-seksualny
+  tytul: "Wstyd seksualny: skąd się bierze i jak o nim rozmawiać"
+  kategoria: "Seksualność"
 
 - id: borderline
   tytul: "Osoba z borderline: emocje, które przychodzą falą"
   kategoria: "Zaburzenia psychiczne"
 
-- id: nawrot
-  tytul: "Nawrót to nie porażka: jak działa w uzależnieniu"
-  kategoria: "Uzależnienia"
+- id: rozstanie
+  tytul: "Rozstanie jak odstawienie? Co dzieje się w głowie po końcu związku"
+  kategoria: "Kryzysy w relacjach"
+
+- id: kompulsywne-zachowania-seksualne
+  tytul: "Kompulsywne zachowania seksualne: co mówi ICD-11, a czego nie"
+  kategoria: "Seksualność · uzależnienia"
+
+- id: urojenia-przesladowcze
+  tytul: "„Ktoś mnie śledzi”: kiedy lęk zamienia się w przekonanie"
+  kategoria: "Zaburzenia psychiczne · psychoza i urojenia"
 
 - id: granice
   tytul: "Granice w relacji bez poczucia winy"
-  kategoria: "Relacje"
+  kategoria: "Kryzysy w relacjach"
 
-- id: neurofeedback-depresja-lek-autyzm
-  tytul: "Neurofeedback przy depresji, PTSD, lęku i autyzmie: co mówią badania"
+- id: substancje-i-zgoda
+  tytul: "Seks, substancje i zgoda: gdzie jest granica"
+  kategoria: "Seksualność · chemseks"
+
+- id: psychoza-ptsd-depresja
+  tytul: "Gdy trauma i depresja widzą zagrożenie: objawy psychotyczne w PTSD i depresji"
+  kategoria: "Zaburzenia psychiczne · psychoza"
+
+- id: eeg-biofeedback
+  tytul: "Co mierzy EEG, a czego nie powie biofeedback"
   kategoria: "EEG i biofeedback"
 
-- id: neurofeedback-bezpieczenstwo
-  tytul: "Czy neurofeedback jest bezpieczny? Skutki uboczne i przeciwwskazania"
-  kategoria: "EEG i biofeedback"
-
-- id: neurofeedback-fmri-fnirs
-  tytul: "Neurofeedback z rezonansu i światła (fMRI, fNIRS): nowa generacja treningu mózgu"
-  kategoria: "EEG i biofeedback"
-
-- id: trening-mozgu-dla-zdrowych
-  tytul: "Trening mózgu dla zdrowych: opaski EEG, medytacja i sport"
-  kategoria: "EEG i biofeedback"
+# ODŁOŻONE (29.11.2026): EEG i biofeedback zostają brandingiem (fala w logo, czapka Placebo), nie głównym tematem.
+# Wrócić tylko na wyraźną prośbę Daniela:
+# - neurofeedback-depresja-lek-autyzm: Neurofeedback przy depresji, PTSD, lęku i autyzmie: co mówią badania
+# - neurofeedback-bezpieczenstwo: Czy neurofeedback jest bezpieczny? Skutki uboczne i przeciwwskazania
+# - neurofeedback-fmri-fnirs: Neurofeedback z rezonansu i światła (fMRI, fNIRS)
+# - trening-mozgu-dla-zdrowych: Trening mózgu dla zdrowych: opaski EEG, medytacja i sport
 
 # Placebo Junior: kolejka tematów dla dzieci i rodziców (osobna od publikacji dla dorosłych).
 # Propozycje do akceptacji Daniela; treści dla dzieci przed publikacją powinien przejrzeć psycholog dziecięcy lub pedagog.
