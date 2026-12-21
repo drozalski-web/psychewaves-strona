@@ -147,7 +147,19 @@ section{padding-block:56px}
 .help p{color:var(--band-muted)}
 .lines{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:16px 28px;margin:0;padding:0;list-style:none}
 .lines li{border-top:1px solid rgba(159,179,200,.3);padding-top:12px}
-.lines .num{font-family:var(--display);font-size:1.7rem;color:var(--band-fg);font-variant-numeric:tabular-nums;display:block;line-height:1.2}
+.lines .num{font-family:var(--display);font-size:1.7rem;color:var(--band-fg);font-variant-numeric:tabular-nums;display:block;line-height:1.2;text-decoration:none}
+.lines a.num:hover{text-decoration:underline;text-underline-offset:4px}
+.lines a.num:focus-visible{outline:3px solid var(--wave);outline-offset:3px;border-radius:4px}
+/* Numery zwijane na telefonie; na komputerze nagłówek nie jest przyciskiem */
+.help-zw>*+*{margin-top:20px}
+.help-zw>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer}
+.help-zw>summary::-webkit-details-marker{display:none}
+.help-pokaz{flex:none;font-size:.9rem;font-weight:600;color:var(--band-fg);border:1px solid rgba(159,179,200,.5);border-radius:999px;padding:8px 14px;white-space:nowrap}
+.help-pokaz::before{content:"Pokaż numery"}
+.help-zw[open] .help-pokaz::before{content:"Zwiń"}
+.help-zw>summary:focus-visible{outline:3px solid var(--wave);outline-offset:4px;border-radius:8px}
+@media (max-width:719px){.help .wrap{padding-block:24px}footer.site{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}}
+@media (min-width:720px){.help-zw>summary{pointer-events:none;cursor:default}.help-pokaz{display:none}}
 .lines .who{font-size:.9rem;color:var(--band-muted)}
 
 /* Artykuł */

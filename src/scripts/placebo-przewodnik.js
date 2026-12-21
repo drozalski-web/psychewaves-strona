@@ -35,13 +35,16 @@
   else pa.innerHTML = '<img alt="" width="318" height="400" src="' + P('przewodnik/stoi.webp') + '">';
   const face = pa.querySelector('img');
   document.body.append(pa);
+  // Plakietka „Powered by Netlify” pojawia się z opóźnieniem; gdy jest, Placebo przenosi się do lewego rogu.
+  const nl = () => document.body.classList.toggle('pa-nl', !!document.getElementById('nl-badge-frame'));
+  nl(); new MutationObserver(nl).observe(document.body, { childList: true });
   if (!trudna) { const i = new Image(); i.src = P('przewodnik/zza.webp'); }
 
   let X = innerWidth + 40, walking = false;
   const W_ = () => pa.offsetWidth, H_ = () => pa.offsetHeight;
   const rectAt = (x) => ({ left: x, right: x + W_(), top: innerHeight - 10 - H_(), bottom: innerHeight - 10 });
   const hit = (a, b) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
-  const chronione = () => [...document.querySelectorAll('.hero-photo img,.hero-me img,.hero h1,.pl-hero-img,.pl-hero h1,form,.wyjdz,.art-toc,main nav')]
+  const chronione = () => [...document.querySelectorAll('.hero-photo img,.hero-me img,.hero h1,.pl-hero-img,.pl-hero h1,form,.wyjdz,.art-toc,main nav,#nl-badge-frame')]
     .map((e) => e.getBoundingClientRect()).filter((r) => r.width && r.bottom > 0 && r.top < innerHeight);
   const wolne = (x) => {
     const r = rectAt(x), a = document.activeElement;

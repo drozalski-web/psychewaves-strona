@@ -207,17 +207,24 @@ const aktywny = (href: string) => href === aktywnyHref;
 
   <aside class="help" aria-labelledby="help-title">
     <div class="wrap">
-      <h2 id="help-title">Potrzebujesz pomocy teraz?</h2>
-      <p>Te numery są bezpłatne. Nie musisz mieć „wystarczająco poważnego” powodu, żeby zadzwonić.</p>
-      <ul class="lines">
-        <li><span class="num">112</span><span class="who">Numer alarmowy, gdy życie jest zagrożone</span></li>
-        <li><span class="num">116 123</span><span class="who">Telefon zaufania dla dorosłych w kryzysie emocjonalnym</span></li>
-        <li><span class="num">116 111</span><span class="who">Telefon zaufania dla dzieci i młodzieży</span></li>
-        <li><span class="num">800 120 002</span><span class="who">Niebieska Linia: przemoc w rodzinie</span></li>
-        <li><span class="num">800 199 990</span><span class="who">Telefon w sprawie uzależnień</span></li>
-      </ul>
+      {/* Na telefonie numery są zwinięte (skrypt niżej), na komputerze zawsze rozwinięte. */}
+      <details class="help-zw" open>
+        <summary>
+          <h2 id="help-title">Potrzebujesz pomocy teraz?</h2>
+          <span class="help-pokaz" aria-hidden="true"></span>
+        </summary>
+        <p>Te numery są bezpłatne. Nie musisz mieć „wystarczająco poważnego” powodu, żeby zadzwonić.</p>
+        <ul class="lines">
+          <li><a class="num" href="tel:112">112</a><span class="who">Numer alarmowy, gdy życie jest zagrożone</span></li>
+          <li><a class="num" href="tel:116123">116 123</a><span class="who">Telefon zaufania dla dorosłych w kryzysie emocjonalnym</span></li>
+          <li><a class="num" href="tel:116111">116 111</a><span class="who">Telefon zaufania dla dzieci i młodzieży</span></li>
+          <li><a class="num" href="tel:800120002">800 120 002</a><span class="who">Niebieska Linia: przemoc w rodzinie</span></li>
+          <li><a class="num" href="tel:800199990">800 199 990</a><span class="who">Telefon w sprawie uzależnień</span></li>
+        </ul>
+      </details>
     </div>
   </aside>
+  <script is:inline>(function(){var d=document.querySelector('.help-zw');if(d&&matchMedia('(max-width:719px)').matches)d.open=false;})();</script>
 
   <footer class="site">
     <div class="wrap">
