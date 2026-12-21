@@ -44,7 +44,8 @@ const faq = [
 ---
 <Base tytul="Fala przy stole" opis="Fala przy stole: kolacje dla 8–10 osób w wieku 18–30 lat w Krakowie. Gotujemy razem, jemy i rozmawiamy przy kartach z pytaniami Placebo. Bez alkoholu. Start w 2027.">
   <section class="article-head fala-head">
-    <div class="wrap">
+    <div class="wrap fala-head-uklad">
+      <div>
       <a href="/projekty/" class="back">← Wszystkie projekty</a>
       <p class="eyebrow" style="margin-top:20px">Projekt · w przygotowaniu</p>
       <h1>Fala przy stole</h1>
@@ -56,6 +57,32 @@ const faq = [
         <li class="chip">bez alkoholu</li>
         <li class="chip">Kraków</li>
       </ul>
+      </div>
+      <div class="fala-grafika">
+        <svg class="fala-stol" viewBox="0 0 400 400" role="img" aria-label="Okrągły stół z dziesięcioma talerzami, na środku karty z pytaniami">
+          <defs><radialGradient id="blat" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#24456E"/><stop offset="1" stop-color="#16304F"/></radialGradient></defs>
+          <circle cx="200" cy="200" r="168" fill="#fff" opacity=".7"/>
+          <circle cx="200" cy="200" r="152" fill="url(#blat)"/>
+          <path d="M70 214 C100 190 128 190 156 210 C184 230 212 230 240 210 C268 190 300 190 330 214" fill="none" stroke="#4FB3BF" stroke-width="5" stroke-linecap="round" opacity=".35"/>
+          <g><circle cx="200" cy="82" r="25" fill="#fff"/><circle cx="200" cy="82" r="16" fill="#E9F3F6" stroke="#4FB3BF" stroke-width="2"/></g>
+          <g><circle cx="269" cy="105" r="25" fill="#fff"/><circle cx="269" cy="105" r="16" fill="#E9F3F6" stroke="#4FB3BF" stroke-width="2"/></g>
+          <g><circle cx="312" cy="164" r="25" fill="#fff"/><circle cx="312" cy="164" r="16" fill="#E9F3F6" stroke="#4FB3BF" stroke-width="2"/></g>
+          <g><circle cx="312" cy="236" r="25" fill="#fff"/><circle cx="312" cy="236" r="16" fill="#E9F3F6" stroke="#4FB3BF" stroke-width="2"/></g>
+          <g><circle cx="269" cy="295" r="25" fill="#fff"/><circle cx="269" cy="295" r="16" fill="#E9F3F6" stroke="#4FB3BF" stroke-width="2"/></g>
+          <g><circle cx="200" cy="318" r="25" fill="#fff"/><circle cx="200" cy="318" r="16" fill="#E9F3F6" stroke="#4FB3BF" stroke-width="2"/></g>
+          <g><circle cx="131" cy="295" r="25" fill="#fff"/><circle cx="131" cy="295" r="16" fill="#E9F3F6" stroke="#4FB3BF" stroke-width="2"/></g>
+          <g><circle cx="88" cy="236" r="25" fill="#fff"/><circle cx="88" cy="236" r="16" fill="#E9F3F6" stroke="#4FB3BF" stroke-width="2"/></g>
+          <g><circle cx="88" cy="164" r="25" fill="#fff"/><circle cx="88" cy="164" r="16" fill="#E9F3F6" stroke="#4FB3BF" stroke-width="2"/></g>
+          <g><circle cx="131" cy="105" r="25" fill="#fff"/><circle cx="131" cy="105" r="16" fill="#E9F3F6" stroke="#4FB3BF" stroke-width="2"/></g>
+          <g class="fala-stol-karty">
+            <rect x="160" y="160" width="58" height="80" rx="8" fill="#fff" transform="rotate(-14 189 200)"/>
+            <rect x="172" y="158" width="58" height="80" rx="8" fill="#E9F3F6" transform="rotate(4 201 198)"/>
+            <rect x="184" y="162" width="58" height="80" rx="8" fill="#fff" transform="rotate(18 213 202)"/>
+            <path d="M196 206 C204 198 212 198 220 206 C228 214 236 214 244 206" fill="none" stroke="#4FB3BF" stroke-width="4" stroke-linecap="round" transform="rotate(18 213 202)"/>
+          </g>
+        </svg>
+        <img class="fala-placebo" src="/placebo/front.webp" width="704" height="920" alt="" loading="eager">
+      </div>
     </div>
   </section>
 

@@ -814,3 +814,12 @@ h2:hover .udostepnij,.udostepnij:focus-visible{opacity:1}
 .fala-faq summary{font-weight:700;cursor:pointer}
 .fala-faq p{margin:10px 0 0;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){.projekt,.fala-karty li{transition:none}.projekt:hover,.fala-karty li:hover{transform:none}.fala-karty li{transform:none}}
+.fala-head-uklad{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:center}
+@media (min-width:900px){.fala-head-uklad{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
+.fala-grafika{position:relative;max-width:420px;width:100%;justify-self:center}
+.fala-stol{width:88%;height:auto;display:block}
+.fala-stol-karty{transform-origin:200px 200px;animation:fala-karty 1.2s ease-out both}
+@keyframes fala-karty{from{transform:rotate(-20deg) scale(.6);opacity:0}to{transform:none;opacity:1}}
+.fala-placebo{position:absolute;right:-4%;bottom:-6%;width:44%;height:auto;filter:drop-shadow(0 8px 10px rgba(22,48,79,.18))}
+@media (max-width:899px){.fala-grafika{max-width:320px}}
+@media (prefers-reduced-motion:reduce){.fala-stol-karty{animation:none}}
