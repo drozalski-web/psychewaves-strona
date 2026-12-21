@@ -73,6 +73,9 @@ const dane = {
   .pa-q{justify-self:end;background:#1F3A5F;color:#fff;border-radius:12px 12px 2px 12px;padding:8px 12px;font-size:14px;max-width:85%}
   .pa-hl{outline:3px solid #4FB3BF!important;outline-offset:6px;border-radius:10px;animation:pa-hl 1.2s ease-out 2}
   @keyframes pa-hl{0%{outline-color:rgba(79,179,191,0)}50%,100%{outline-color:#4FB3BF}}
+  /* Plakietka Netlify (darmowy plan, prawy dolny róg, nie da się jej ukryć): Placebo ustępuje do lewego rogu. */
+  .pa-nl #pa.mini,.pa-nl #pa.bez,.pa-nl #pa.bez.mini{right:auto;left:calc(14px + env(safe-area-inset-left,0px))}
+  .pa-nl #pa-panel{right:auto;left:calc(12px + env(safe-area-inset-left,0px))}
   @media (max-width:700px){#pa{width:104px;height:128px}#pa.mini{width:96px;height:84px}#pa-panel{bottom:calc(96px + env(safe-area-inset-bottom,0px))}}
   @media (prefers-reduced-motion:reduce){#pa{transition:none!important}#pa.walk img,#pa.mini{animation:none!important}#pa-bub{transition:none}.pa-hl{animation:none!important}}
   @media print{#pa,#pa-bub,#pa-panel{display:none!important}}
