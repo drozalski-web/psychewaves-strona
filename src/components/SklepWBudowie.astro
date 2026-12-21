@@ -3,7 +3,6 @@ import Base from '../layouts/Base.astro';
 import FormularzNewsletter from './FormularzNewsletter.astro';
 import { MARKA_SKLEPU, SKLEP_PRZENIESIONY } from '../lib/witryna';
 // Na stopsprawdzam.pl podpisujemy, która linia jest której marki (odzież: #stopsprawdzam, edukacja: Psyche Waves).
-// Placebo Junior ma własną wyspę i własny newsletter (/placebo-junior/), więc nie jest tutaj wymieniony.
 const powstaje = SKLEP_PRZENIESIONY
   ? [
       'Odzież #stopsprawdzam: koszulki, bluzy i torby z hasłami psychoedukacji bez wstydu',
@@ -17,7 +16,7 @@ const powstaje = SKLEP_PRZENIESIONY
 <Base tytul="Sklep w budowie" opis={`Sklep ${MARKA_SKLEPU} jest w budowie. Zostaw e-mail, a dam Ci znać, gdy ruszy.`}>
   <div class="tasma" role="presentation" aria-hidden="true"></div>
   <section class="hero">
-    <div class="wrap pl-hero junior-hero">
+    <div class="wrap pl-hero sklep-hero">
       <div class="pl-hero-text">
         <p class="eyebrow">Sklep {MARKA_SKLEPU}</p>
         <h1>Sklep w budowie</h1>
@@ -28,7 +27,7 @@ const powstaje = SKLEP_PRZENIESIONY
         <p class="muted">Na każdym produkcie jest znak <a href="/stopsprawdzam/">#stopsprawdzam</a>.</p>
         <div class="btns"><a class="btn primary" href="#zapis">Powiadom mnie o otwarciu</a><a class="btn" href="/publikacje/">Czytaj publikacje</a></div>
       </div>
-      <img class="pl-hero-img junior" src="/placebo/h3-usmiech.webp" width="303" height="228" alt="Placebo w czapce EEG szeroko się uśmiecha z zamkniętymi oczami" fetchpriority="high">
+      <img class="pl-hero-img duzy" src="/placebo/h3-usmiech.webp" width="303" height="228" alt="Placebo w czapce EEG szeroko się uśmiecha z zamkniętymi oczami" fetchpriority="high">
     </div>
   </section>
   <div class="tasma" role="presentation" aria-hidden="true"></div>

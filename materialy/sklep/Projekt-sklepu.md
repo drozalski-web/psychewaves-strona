@@ -11,7 +11,7 @@ Sklep ruszy w czterech etapach. Dziś jesteśmy w etapie 0.
 | 0 · Showroom (teraz) | Wzory z mockupów, filtry, przycisk „Chcę to”, zapis na listę. Brak cen i koszyka. | Wycena od drukarni i próbki wybranych wzorów |
 | 1 · Przedsprzedaż | Ten sam katalog z cenami i terminem. Płatność z góry za zamówienie na wzory z największą liczbą zapisów. | Dopięte formalności sprzedaży i regulamin |
 | 2 · Sprzedaż na zamówienie | Pełny koszyk, rozmiary, wysyłka bezpośrednio z drukarni z kartką Psyche Waves w paczce. | Stabilny czas realizacji i zwroty |
-| 3 · Rozbudowa | Nowe linie (np. świąteczna), edycje limitowane, produkty fizyczne Placebo Junior (maskotka, naklejki). | Wyniki sprzedaży |
+| 3 · Rozbudowa | Nowe linie (bez świątecznych), edycje limitowane, gadżety z Placebo (np. naklejki). | Wyniki sprzedaży |
 
 Próg zapisów potrzebny do przejścia z etapu 0 do 1 ustalimy po wycenie, bo zależy od kosztów próbek. Nie podaję liczby z góry.
 
@@ -20,17 +20,16 @@ Próg zapisów potrzebny do przejścia z etapu 0 do 1 ustalimy po wycenie, bo za
 - `/sklep/`: strona główna sklepu: hasło, trzy kafelki działów, wyróżnione wzory, „Jak to będzie działać”, lista oczekujących.
 - `/sklep/odziez/`: katalog 30 wzorów z filtrami (rodzaj, linia, „Z Placebo”), przyciskiem „Chcę to” i formularzem zapisu na dole.
 - `/sklep/materialy/`: materiały cyfrowe do wydruku dla dorosłych.
-- `/sklep/placebo-junior/`: karty pracy dla dzieci i gadżety, w tym maskotka Placebo.
-- Pasek zakładek w sklepie (Sklep · Odzież i torby · Materiały · Placebo Junior) i znacznik „Sklep w przygotowaniu” na każdej stronie sklepu.
+- Pasek zakładek w sklepie (Sklep · Odzież i torby · Materiały) i znacznik „Sklep w przygotowaniu” na każdej stronie sklepu.
 
-Zasada: sklep dla dorosłych (odzież, materiały) jest oddzielony od Placebo Junior. Strona Placebo Junior prowadzi tylko do swojej sekcji w sklepie.
+Placebo Junior (linia dla dzieci) wycofane 21.12.2026: sklep jest tylko dla dorosłych.
 
 ## 3. Jak działa etap 0
 
 1. Odwiedzający przegląda wzory (przód i tył lub kolory, jeśli są), filtruje je i zaznacza „Chcę to”.
 2. Na dole zostawia e-mail i zgodę. Zapis trafia do Netlify Forms (formularz „wybor-wzorow”, z listą wybranych wzorów).
 3. Po stronie Daniela: panel Netlify pokazuje, które wzory wybrano najczęściej. To podstawa decyzji o pierwszej produkcji.
-4. Osobne zapisy mają: lista sklepu (landing), materiały i Placebo Junior (z polem „Chcę maskotkę”).
+4. Osobne zapisy mają: lista sklepu (landing) i materiały.
 
 ## 4. Docelowa karta produktu (etap 1 i 2)
 
@@ -52,12 +51,12 @@ Rekomendacja: etap 1 na opcji A (przedsprzedaż, ręczne przekazanie zamówień)
 
 ## 6. Dane i zarządzanie
 
-Katalog jest w jednym pliku (`src/data/sklep.ts`): hasło, rodzaj, linia, kolory, opis, obrazy. Materiały cyfrowe i produkty Placebo Junior są w `src/data/produkty.ts`. Dodanie ceny, rozmiarów i statusu „dostępne” to zmiana danych, nie przebudowa strony.
+Katalog jest w jednym pliku (`src/data/sklep.ts`): hasło, rodzaj, linia, kolory, opis, obrazy. Materiały cyfrowe są w `src/data/produkty.ts`. Dodanie ceny, rozmiarów i statusu „dostępne” to zmiana danych, nie przebudowa strony.
 
 ## 7. Ryzyka i sprawy do rozstrzygnięcia
 
 - **Wzór „Zdrowie psychiczne to nie trend”.** Na mockupie z tyłu jest zapis, że część kwoty idzie na pomoc młodym osobom w kryzysie, a kwotę i fundację ma dopisać umowa. Na stronie pokazuję tylko przód, a tył ukrywam, dopóki umowy nie ma. Deklaracji darowizny nie publikujemy bez podpisanej umowy.
-- **Wzory Pride, w tym „Chemia?”.** Sklep dla dorosłych dzieli stronę z Placebo Junior. Decyzja: czy te wzory mają być widoczne bez ostrzeżenia, czy w osobnej grupie „Pride” z informacją, że to treści dla dorosłych.
+- **Wzory Pride, w tym „Chemia?”.** Decyzja: czy te wzory mają być widoczne bez ostrzeżenia, czy w osobnej grupie „Pride” z informacją, że to treści dla dorosłych.
 - **Placebo na odzieży.** Wariant A jest domyślny, wariant B (w fartuchu, z napisem „PLACEBO” na plakietce) jest na koszulce „Skąd to wiemy?”. Pisownię plakietki trzeba sprawdzić na próbie. Przed sprzedażą: znak towarowy (nazwa „Placebo” jest powszechna) i prawa do grafik AI.
 - **Maskotka (zabawka).** Przed produkcją trzeba potwierdzić od producenta zgodność z wymogami bezpieczeństwa zabawek (oznakowanie CE, badania według normy EN 71). W opisie nie ma deklaracji terapeutycznych.
 - **Formalności sprzedaży.** Forma działalności i rozliczenia (w tym VAT), regulamin, polityka prywatności, zasady zwrotów. Dla odzieży z nadrukiem robionej na zamówienie prawo odstąpienia może wyglądać inaczej niż dla towaru seryjnego: do sprawdzenia z księgową lub prawnikiem.

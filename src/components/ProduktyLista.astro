@@ -1,6 +1,6 @@
 ---
 import { produkty } from '../data/produkty';
-interface Props { grupa: 'dorosli' | 'junior'; rodzaj?: 'karta' | 'gadzet' | 'materialy' }
+interface Props { grupa: 'dorosli'; rodzaj?: 'karta' | 'gadzet' | 'materialy' }
 const { grupa, rodzaj } = Astro.props;
 const lista = produkty.filter((p) => p.grupa === grupa && (!rodzaj || p.rodzaj === rodzaj));
 ---

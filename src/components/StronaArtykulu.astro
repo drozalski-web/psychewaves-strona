@@ -5,14 +5,14 @@ import ZapisBrevo from './ZapisBrevo.astro';
 import { artykuly } from '../lib/tresci';
 import { ZAPISY_AKTYWNE } from '../lib/zapisy';
 import { spisTresci } from '../lib/spis-tresci';
-interface Props { a: any; dzieci?: boolean }
-const { a, dzieci = false } = Astro.props;
+interface Props { a: any }
+const { a } = Astro.props;
 const { Content } = await render(a);
 const d = a.data;
 const fmt = (x: Date) => x.toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' });
 const dataPl = fmt(d.data);
 const aktualizacjaPl = d.aktualizacja ? fmt(d.aktualizacja) : null;
-const wroc = dzieci ? ['/placebo-junior/', '← Placebo Junior'] : ['/publikacje/', '← Wszystkie publikacje'];
+const wroc = ['/publikacje/', '← Wszystkie publikacje'];
 const adres = new URL(Astro.url.pathname, Astro.site).href;
 const artykulLd = {
   '@context': 'https://schema.org',
@@ -23,7 +23,7 @@ const artykulLd = {
   ...(d.aktualizacja ? { dateModified: d.aktualizacja.toISOString().slice(0, 10) } : {}),
   inLanguage: 'pl-PL',
   mainEntityOfPage: adres,
-  image: dzieci ? 'https://psychewaves.pl/og/placebo-junior.png' : 'https://psychewaves.pl/og/psyche-waves.png',
+  image: 'https://psychewaves.pl/og/psyche-waves.png',
   articleSection: d.kategoria,
   author: { '@type': 'Person', name: 'Daniel', url: 'https://psychewaves.pl/o-mnie/' },
   publisher: { '@id': 'https://psychewaves.pl/#marka' },
@@ -31,21 +31,20 @@ const artykulLd = {
 };
 
 // Długie artykuły z warstwami: spis treści i czasy czytania liczone z treści przy budowie.
-const warstwy = d.warstwy && !dzieci;
+const warstwy = d.warstwy;
 const spis = warstwy ? spisTresci(a.body ?? '') : null;
-// „Czytaj dalej”: inne publikacje dla dorosłych (bez Placebo Junior).
+// „Czytaj dalej”: inne publikacje.
 const dalej = warstwy ? (await artykuly('dorosli')).filter((x) => x.id !== a.id).slice(0, 2) : [];
 ---
-<Base tytul={d.tytul} opis={d.zajawka} typ="article" jsonLd={artykulLd} noindex={d.szkic} sekcja={dzieci ? 'junior' : undefined}>
+<Base tytul={d.tytul} opis={d.zajawka} typ="article" jsonLd={artykulLd} noindex={d.szkic}>
   {d.szkic && (
     <div class="draft" role="note"><div class="wrap"><strong>Szkic.</strong> Ta publikacja nie jest widoczna na żywej stronie, dopóki go nie zaakceptujesz.</div></div>
   )}
   {warstwy && <div class="art-progress" aria-hidden="true"><span></span></div>}
   <article class:list={[{ 'art-warstwy': warstwy }]}>
-    <header class={`article-head${dzieci ? " junior-head" : ""}`}>
+    <header class="article-head">
       <div class="wrap narrow">
         <a href={wroc[0]} class="back">{wroc[1]}</a>
-        {dzieci && <p class="junior-tag"><img src="/placebo/h3-usmiech.webp" width="32" height="32" alt="" aria-hidden="true">Placebo Junior · dla dzieci i rodziców</p>}
         <p class="eyebrow" style="margin-top:20px">{d.kategoria}</p>
         <h1>{d.tytul}</h1>
         <p class="standfirst">{d.zajawka}</p>

@@ -1,7 +1,7 @@
 ---
 // Formularz zapisu (Netlify Forms). Każdy formularz ma własną nazwę, żeby zapisy były rozróżnialne w panelu Netlify.
 interface Props { nazwa: string; id: string; maskotka?: boolean; po?: string; marka?: string }
-// po: strona z podziękowaniem po zapisie (Junior ma własną, żeby rodzic nie wychodził z wyspy).
+// po: strona z podziękowaniem po zapisie.
 // marka: nazwa w treści zgody; domyślnie zależy od budowanej strony.
 import { NA_STOPSPRAWDZAM } from '../lib/witryna';
 const { nazwa, id, maskotka = false, po = '/sklep/dziekuje/', marka = NA_STOPSPRAWDZAM ? '#stopsprawdzam' : 'Psyche Waves' } = Astro.props;

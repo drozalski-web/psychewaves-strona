@@ -16,8 +16,18 @@
   to = "/publikacje/:splat"
   status = 301
 
-# Sklep Placebo Junior przeniesiony do wyspy Junior (/placebo-junior/sklep/)
+# Placebo Junior wycofane 21.12.2026: stare adresy prowadzą na stronę główną
+[[redirects]]
+  from = "/placebo-junior"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/placebo-junior/*"
+  to = "/"
+  status = 301
+
 [[redirects]]
   from = "/sklep/placebo-junior"
-  to = "/placebo-junior/sklep/"
+  to = "/"
   status = 301

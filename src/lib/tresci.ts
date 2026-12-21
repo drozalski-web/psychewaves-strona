@@ -8,7 +8,7 @@ export const WIDOCZNE_TEMATY = 3;
 // W podglądach (deploy preview) i lokalnie są widoczne z oznaczeniem „Szkic”.
 export const pokazujSzkice = process.env.CONTEXT !== 'production';
 
-export type Odbiorca = 'dorosli' | 'dzieci';
+export type Odbiorca = 'dorosli';
 type Temat = { id: string; tytul: string; kategoria: string; odbiorca?: Odbiorca };
 
 export async function artykuly(odbiorca: Odbiorca = 'dorosli') {

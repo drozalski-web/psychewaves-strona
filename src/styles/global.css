@@ -56,8 +56,6 @@ header.site .wrap{display:flex;align-items:center;justify-content:space-between;
 .brand svg{width:44px;height:44px;flex:none}
 .brand-name{font-family:var(--logo);font-weight:500;font-size:1.3rem;line-height:1;display:block}
 .brand-name em{color:var(--logo-accent);font-style:italic}
-/* Nagłówek wyspy Placebo Junior: głowa Placebo w kółku zamiast znaku Psyche Waves */
-.brand-jr img{width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:50% 30%;background:var(--mist);flex:none}
 /* Znak #stopsprawdzam w nagłówku stopsprawdzam.pl: Inter Bold, „sprawdzam” kursywą w turkusie */
 .brand-ss-name{display:block;font-family:var(--body);font-weight:700;font-size:1.45rem;letter-spacing:-.02em;line-height:1;color:var(--ink)}
 .brand-ss-name em{color:var(--accent);font-style:italic;padding-right:.06em}
@@ -327,29 +325,18 @@ ul.plain li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;he
 .pl-faces img{height:130px;width:auto;max-width:100%;object-fit:contain;object-position:bottom;margin-bottom:6px}
 .pl-faces h3{font-size:1.05rem}
 .pl-faces p{font-size:.88rem}
-.pl-hero-img.junior{width:min(100%,300px)}
+.pl-hero-img.duzy{width:min(100%,300px)}
 section[id]{scroll-margin-top:90px}
 
-/* Placebo Junior: wyraźne oddzielenie od publikacji dla dorosłych */
+/* Panele i karty z Placebo */
 .btns-line .btn{padding:10px 16px;font-size:.92rem}
-@media (min-width:1000px){.btns-line{flex-wrap:nowrap}.junior-hero{grid-template-columns:minmax(0,1fr) 300px}.pl-hero-img.junior{width:300px}}
-.junior-panel{background:var(--mist);border:1px solid var(--line);border-left:6px solid var(--wave);border-radius:18px;padding:26px 28px 28px}
-.junior-panel-head{display:flex;gap:16px;align-items:center}
-.junior-panel-head img{width:60px;height:60px;border-radius:50%;object-fit:contain;padding:3px;background:var(--bg);flex:none}
-.junior-panel .posts{margin-top:18px}
-.junior-panel .post,.junior-panel .post:last-child{border-color:var(--line)}
-.junior-panel .soon{margin-top:22px}
-.junior-card{display:grid;gap:24px;margin-top:22px;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 2px 14px rgba(22,48,79,.06)}
-@media (min-width:720px){.junior-card{grid-template-columns:220px minmax(0,1fr);align-items:center;padding:26px 30px;gap:32px}}
-.junior-card-img{width:100%;max-width:220px;height:auto;border-radius:10px;border:1px solid var(--line);justify-self:center;background:#fff}
-.junior-card-img.gadzet{border:0;background:transparent;max-width:200px}
-.junior-card-body{display:grid;gap:10px;align-content:center;min-width:0}
-.junior-card-body h3{font-size:clamp(1.4rem,2.6vw,1.9rem)}
-.junior-card-body ul.plain{margin-top:2px}
-.junior-card-body .btns{margin-top:8px}
-.junior-head{background:linear-gradient(180deg,var(--bg) 0%,var(--mist) 100%);border-top:6px solid var(--wave)}
-.junior-tag{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:4px 14px 4px 4px;background:var(--mist);border-radius:999px;font-size:.85rem;font-weight:700;color:var(--accent)}
-.junior-tag img{width:32px;height:32px;border-radius:50%;object-fit:cover;object-position:50% 30%;background:var(--bg)}
+@media (min-width:1000px){.btns-line{flex-wrap:nowrap}.sklep-hero{grid-template-columns:minmax(0,1fr) 300px}.pl-hero-img.duzy{width:300px}}
+.pub-panel{background:var(--mist);border:1px solid var(--line);border-left:6px solid var(--wave);border-radius:18px;padding:26px 28px 28px}
+.pub-panel-head{display:flex;gap:16px;align-items:center}
+.pub-panel-head img{width:60px;height:60px;border-radius:50%;object-fit:contain;padding:3px;background:var(--bg);flex:none}
+.pub-panel .posts{margin-top:18px}
+.pub-panel .post,.pub-panel .post:last-child{border-color:var(--line)}
+.pub-panel .soon{margin-top:22px}
 
 .newsletter{display:grid;gap:24px;background:var(--mist);border:1px solid var(--line);border-radius:18px;padding:26px 28px}
 @media (min-width:820px){.newsletter{grid-template-columns:minmax(0,1fr) minmax(0,420px);align-items:center;padding:30px 36px;gap:40px}}
@@ -480,13 +467,12 @@ section[id]{scroll-margin-top:90px}
   .pl-hero-img{width:min(100%,260px)}
 }
 @media (max-width:700px){
-  .pl-hero-img,.pl-hero-img.junior{width:min(100%,210px)}
+  .pl-hero-img,.pl-hero-img.duzy{width:min(100%,210px)}
   .pl-faces{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .pl-faces li{padding:12px 10px 14px}
   .pl-faces img{height:100px}
   .roles{gap:12px}
-  .pl-box,.junior-panel,.zapis,.newsletter{padding:20px 18px}
-  .junior-card{padding:16px}
+  .pl-box,.pub-panel,.zapis,.newsletter{padding:20px 18px}
   h1{overflow-wrap:anywhere}
 }
 
