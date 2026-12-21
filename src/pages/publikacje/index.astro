@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
-import PanelPublikacji from '../../components/PanelPublikacji.astro';
+import KartyArtykulow from '../../components/KartyArtykulow.astro';
+import Zapowiedzi from '../../components/Zapowiedzi.astro';
 import NewsletterBlok from '../../components/NewsletterBlok.astro';
 ---
 <Base tytul="Publikacje" opis="Publikacje Psyche Waves dla dorosłych: uzależnienia, chemseks, seksualność, kryzysy w relacjach i zaburzenia psychiczne. Ze źródłami i poziomem pewności.">
@@ -8,12 +9,13 @@ import NewsletterBlok from '../../components/NewsletterBlok.astro';
     <div class="wrap">
       <p class="eyebrow">Dla dorosłych</p>
       <h1>Publikacje</h1>
-      <p class="standfirst">Dłuższe wersje tematów z Instagrama, z mechanizmami, przykładami i pełną listą źródeł.</p>
+      <p class="standfirst">Dłuższe wersje tematów z Instagrama, z mechanizmami, przykładami i pełną listą źródeł. Zacznij od skrótu, po całość wrócisz, kiedy zechcesz.</p>
     </div>
   </section>
   <section>
     <div class="wrap">
-      <PanelPublikacji odbiorca="dorosli" twarz="h2-sceptyk" eyebrow="Artykuły dla dorosłych" tytul="Ze źródłami i poziomem pewności" opis="Mechanizmy, przykłady i pełne listy źródeł. Przy każdej tezie Placebo pyta: skąd to wiemy?" />
+      <KartyArtykulow />
+      <Zapowiedzi />
     </div>
   </section>
   <NewsletterBlok id="np" />

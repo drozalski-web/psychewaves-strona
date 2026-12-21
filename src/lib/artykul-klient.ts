@@ -119,6 +119,9 @@ function trybCzytania(art: HTMLElement) {
   const przyciski = [...narzedzia.querySelectorAll<HTMLButtonElement>('[data-tryb]')];
   const rozwiniecia = () => [...art.querySelectorAll<HTMLDetailsElement>('details.rozwin')];
   const opis = narzedzia.querySelector<HTMLElement>('.tryb-opis')!;
+  // link „Całość” z karty na liście Publikacji (?tryb=calosc) otwiera artykuł od razu rozwinięty
+  const zLinku = new URLSearchParams(location.search).get('tryb') === 'calosc';
+  queueMicrotask(() => { if (zLinku) przyciski.find((b) => b.dataset.tryb === 'calosc')?.click(); });
   przyciski.forEach((b) =>
     b.addEventListener('click', () => {
       const calosc = b.dataset.tryb === 'calosc';

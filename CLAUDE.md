@@ -62,7 +62,7 @@ Każdy nowy dłuższy tekst piszemy w „warstwach”: na wierzchu są wnioski, 
 
 ## Struktura
 
-- `src/content/artykuly/*.md`: artykuły (frontmatter: tytul, zajawka, kategoria, data, czasCzytania, temat, szkic, zrodlaDoWeryfikacji, zrodla, warstwy, szybkieWyjscie, aktualizacja, recenzja)
+- `src/content/artykuly/*.md`: artykuły (frontmatter: tytul, zajawka, kategoria, data, czasCzytania, temat, szkic, zrodlaDoWeryfikacji, zrodla, warstwy, szybkieWyjscie, aktualizacja, recenzja; karta w Publikacjach: okladka `fala` przy tematach klinicznych albo `placebo` przy mitach, mina, opcjonalnie pewnosc)
 - `src/data/tematy.yml`: kolejka tematów „W przygotowaniu”; widać 3 pierwsze bez opublikowanego artykułu
 - W treści: `### Impuls|Nauka|Wodnik|Wniosek` = etykieta części, `## …` = nagłówek, `` `Wiemy` `` / `` `Badania sugerują` `` / `` `Hipoteza` `` = plakietki pewności, `> …` = gotowe zdanie
 - `npm run dev` lokalnie, `npm run build` buduje do `dist/`

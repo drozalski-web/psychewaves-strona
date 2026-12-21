@@ -722,3 +722,51 @@ h2:hover .udostepnij,.udostepnij:focus-visible{opacity:1}
 .doxy > * + *{margin-top:.8em}
 .doxy-h{font-family:var(--display);font-size:1.25rem;line-height:1.2;margin:0;color:var(--ink)}
 @media print{.lk-alarm{background:none;color:inherit;border:1px solid #999}.lk-alarm strong{color:inherit}}
+
+/* Publikacje: karty (propozycja 1) */
+.karty{list-style:none;margin:0;padding:0;display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:760px){.karty{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.karta-art{background:var(--bg);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s ease,box-shadow .2s ease}
+.karta-art:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(22,48,79,.10)}
+.karta-okl{position:relative;display:flex;align-items:flex-end;height:150px;padding:14px 16px;text-decoration:none;overflow:hidden}
+.okl-fala{background:linear-gradient(135deg,var(--deep-top),var(--deep))}
+.okl-fala svg{position:absolute;inset:38px 0 auto 0;width:100%;height:70px}
+.okl-fala path{stroke-dasharray:1;stroke-dashoffset:0}
+.okl-placebo{background:var(--mist)}
+.okl-placebo img{position:absolute;right:10px;bottom:0;height:146px;width:auto;transition:transform .3s ease}
+.karta-art:hover .okl-placebo img{transform:translateY(-4px) rotate(-3deg)}
+.karta-okl .chip{position:relative;background:var(--bg)}
+.karta-tresc{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.karta-tresc h3{font-size:clamp(1.2rem,2vw,1.45rem);line-height:1.2}
+.karta-tresc h3 a{color:var(--ink);text-decoration:none}
+.karta-tresc h3 a::after{content:"";position:absolute;inset:0}
+.karta-art{position:relative}
+.karta-tresc h3 a:hover{color:var(--accent)}
+.karta-tresc>p{color:var(--muted);margin-top:8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.karta-met{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip-w{background:var(--bg);border:1px solid var(--line)}
+.karta-czas{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;margin-top:auto;padding-top:14px}
+.karta-czas a{padding:10px 8px;text-align:center;font-weight:600;font-size:.95rem;text-decoration:none;color:var(--ink);border:1px solid var(--line)}
+.karta-czas a:first-child{background:var(--ink);border-color:var(--ink);color:#fff;border-radius:10px 0 0 10px}
+.karta-czas a:last-child{border-radius:0 10px 10px 0;border-left:0}
+.karta-czas a:hover{background:var(--mist)}.karta-czas a:first-child:hover{background:var(--deep)}
+.karta-uwaga{margin-top:10px;font-size:.85rem;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){
+  .okl-fala path{stroke-dashoffset:1;animation:fala-rysuj 1.2s ease-out .2s forwards}
+}
+@keyframes fala-rysuj{to{stroke-dashoffset:0}}
+
+/* Publikacje: „Wkrótce” jako zaproszenie (propozycja 3) */
+.zapowiedzi{position:relative;margin-top:40px;background:var(--deep);color:#fff;border-radius:20px;padding:26px 24px 24px;overflow:hidden}
+.zapowiedzi .eyebrow{color:var(--band-muted)}
+.zapowiedzi .h-sec{color:#fff;max-width:calc(100% - 150px)}
+.zap-lead{color:var(--band-muted);margin-top:8px;max-width:calc(100% - 150px)}
+.zap-placebo{position:absolute;right:8px;top:12px;width:140px;height:auto}
+.zapowiedzi ul{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px}
+.zapowiedzi li{background:var(--bg);color:var(--ink);border-radius:14px;padding:14px 16px;display:flex;gap:12px 14px;align-items:center;flex-wrap:wrap;min-width:0}
+.zapowiedzi li div{flex:1 1 220px;min-width:0}
+.zapowiedzi li b{display:block;font-weight:600;line-height:1.3}
+.zapowiedzi li span{font-size:.85rem;color:var(--muted)}
+.zap-btn{background:var(--wave);color:var(--deep);font-weight:600;font-size:.92rem;text-decoration:none;border-radius:999px;padding:9px 16px;white-space:nowrap}
+.zap-btn:hover{background:#7FCBD4}
+@media (max-width:600px){.zap-placebo{width:104px;top:10px}.zapowiedzi .h-sec,.zap-lead{max-width:calc(100% - 100px)}}
