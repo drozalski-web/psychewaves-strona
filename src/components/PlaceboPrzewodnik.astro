@@ -1,0 +1,79 @@
+---
+// Placebo-przewodnik: postać 3D, która prowadzi po stronie (krok 1, bez AI).
+// Działa w całości w przeglądarce: nic nie wysyła do sieci, nie śledzi.
+// Zapamiętuje tylko w pamięci przeglądarki, czy schowano Placebo i czy było już powitanie.
+import { artykuly, tematyWPrzygotowaniu } from '../lib/tresci';
+
+const lista = await artykuly('dorosli');
+const dane = {
+  art: lista.map((a) => ({
+    t: a.data.tytul,
+    d: a.data.zajawka,
+    k: a.data.kategoria,
+    u: `/publikacje/${a.id}/`,
+    trudny: a.data.szybkieWyjscie,
+  })),
+  soon: (await tematyWPrzygotowaniu('dorosli')).map((t) => t.tytul),
+};
+---
+<script type="application/json" id="pa-dane" set:html={JSON.stringify(dane)} />
+<script>
+  import '../scripts/placebo-przewodnik.js';
+</script>
+
+<style is:global>
+  /* Wszystko position:fixed: przewodnik nie zmienia układu strony. */
+  #pa{position:fixed;left:0;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:60;width:140px;height:172px;padding:0;border:0;background:none;cursor:pointer;transform:translateX(var(--x,110vw));transition:transform var(--t,0s) linear}
+  #pa img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;transform-origin:50% 100%;filter:drop-shadow(0 10px 12px rgba(22,48,79,.22))}
+  #pa.walk img{animation:pa-hop .44s ease-in-out infinite}
+  @keyframes pa-hop{0%,100%{transform:translateY(0) rotate(var(--lean,0deg)) scale(1,1)}45%{transform:translateY(-12px) rotate(var(--lean,0deg)) scale(.98,1.03)}88%{transform:translateY(0) rotate(var(--lean,0deg)) scale(1.03,.96)}}
+  #pa:focus-visible{outline:3px solid #4FB3BF;outline-offset:4px;border-radius:12px}
+  /* W rogu: wygląda zza dolnej krawędzi ekranu */
+  #pa.mini{width:116px;height:100px;bottom:0;transform:none;left:auto;right:calc(14px + env(safe-area-inset-right,0px));transition:none;animation:pa-wyjrzyj .35s ease-out both}
+  #pa.mini img{filter:drop-shadow(0 -4px 10px rgba(22,48,79,.18))}
+  #pa.mini:hover img{transform:translateY(-4px)}
+  @keyframes pa-wyjrzyj{from{transform:translateY(100%)}to{transform:none}}
+  /* Trudny temat: bez postaci, spokojny przycisk z kroplą nad „Wyjdź szybko” */
+  #pa.bez,#pa.bez.mini{width:56px;height:56px;border-radius:50%;background:#1F3A5F;display:grid;place-items:center;transform:none;animation:none;left:auto;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(76px + env(safe-area-inset-bottom,0px));box-shadow:0 10px 22px -10px rgba(22,48,79,.7)}
+  .pa-trudna #pa-panel{bottom:calc(144px + env(safe-area-inset-bottom,0px))!important}
+
+  #pa-bub{position:fixed;z-index:62;max-width:min(300px,calc(100vw - 24px));background:#fff;color:#1F3A5F;border:1px solid #D3E5EB;border-radius:16px;padding:12px 14px;box-shadow:0 18px 36px -20px rgba(22,48,79,.55);font:15px/1.45 Inter,system-ui,sans-serif;opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s;pointer-events:none}
+  #pa-bub.on{opacity:1;transform:none;pointer-events:auto}
+  #pa-bub p{margin:0 0 10px}
+  #pa-bub p:last-child{margin:0}
+  .pa-row{display:flex;flex-wrap:wrap;gap:6px}
+  .pa-b{font:600 14px/1.2 Inter,system-ui,sans-serif;border:2px solid #1F3A5F;background:#fff;color:#1F3A5F;border-radius:999px;padding:9px 14px;min-height:40px;cursor:pointer}
+  .pa-b.p{background:#1F3A5F;color:#fff}
+  .pa-b:focus-visible,.pa-x:focus-visible,.pa-tab:focus-visible{outline:3px solid #4FB3BF;outline-offset:2px}
+
+  #pa-panel{position:fixed;z-index:63;right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(84px + env(safe-area-inset-bottom,0px));width:min(380px,calc(100vw - 24px));max-height:min(72vh,620px);display:none;flex-direction:column;background:#fff;color:#1F3A5F;border:1px solid #D3E5EB;border-radius:20px;box-shadow:0 30px 60px -30px rgba(22,48,79,.6);font:15px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+  #pa-panel.on{display:flex}
+  .pa-hd{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#E9F3F6}
+  .pa-hd img,.pa-kropla{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:50% 22%;background:#fff;flex:none}
+  .pa-kropla{display:grid;place-items:center;background:#16304F}
+  .pa-hd b{font:400 19px/1.1 "DM Serif Display",Georgia,serif;display:block}
+  .pa-hd small{color:#5B6F86;font-size:12px}
+  .pa-x{margin-left:auto;width:40px;height:40px;border-radius:50%;border:1px solid #D3E5EB;background:#fff;color:#1F3A5F;font-size:20px;cursor:pointer;flex:none}
+  .pa-tabs{display:flex;gap:4px;padding:8px 10px 0;border-bottom:1px solid #D3E5EB}
+  .pa-tab{font:600 14px Inter,system-ui,sans-serif;border:0;background:none;color:#5B6F86;padding:9px 10px;border-bottom:3px solid transparent;cursor:pointer;min-height:40px}
+  .pa-tab[aria-selected=true]{color:#1F3A5F;border-bottom-color:#4FB3BF}
+  .pa-body{padding:12px 14px 14px;overflow:auto;display:grid;gap:10px}
+  .pa-body h3{font:400 18px/1.2 "DM Serif Display",Georgia,serif;margin:0}
+  .pa-opt{display:grid;gap:2px;text-align:left;width:100%;border:1px solid #D3E5EB;background:#fff;border-radius:12px;padding:10px 12px;cursor:pointer;font:600 15px/1.3 Inter,system-ui,sans-serif;color:#1F3A5F;text-decoration:none}
+  .pa-opt span{font-weight:400;font-size:13px;color:#5B6F86}
+  .pa-opt:hover,.pa-opt:focus-visible{border-color:#4FB3BF;background:#F4FAFB;outline:none}
+  .pa-in{width:100%;font:16px Inter,system-ui,sans-serif;padding:11px 12px;border:2px solid #D3E5EB;border-radius:12px;color:#1F3A5F;box-sizing:border-box}
+  .pa-in:focus{outline:none;border-color:#4FB3BF}
+  .pa-note{font-size:12px;color:#5B6F86;margin:0}
+  .pa-help{background:#16304F;color:#E9F3F6;border-radius:12px;padding:12px;font-size:14px}
+  .pa-help p{margin:0}
+  .pa-ans{background:#F4FAFB;border:1px solid #D3E5EB;border-radius:12px;padding:10px 12px;font-size:14px}
+  .pa-ans p{margin:0 0 6px}
+  .pa-ans a{color:#23727E;font-weight:600}
+  .pa-q{justify-self:end;background:#1F3A5F;color:#fff;border-radius:12px 12px 2px 12px;padding:8px 12px;font-size:14px;max-width:85%}
+  .pa-hl{outline:3px solid #4FB3BF!important;outline-offset:6px;border-radius:10px;animation:pa-hl 1.2s ease-out 2}
+  @keyframes pa-hl{0%{outline-color:rgba(79,179,191,0)}50%,100%{outline-color:#4FB3BF}}
+  @media (max-width:700px){#pa{width:104px;height:128px}#pa.mini{width:96px;height:84px}#pa-panel{bottom:calc(96px + env(safe-area-inset-bottom,0px))}}
+  @media (prefers-reduced-motion:reduce){#pa{transition:none!important}#pa.walk img,#pa.mini{animation:none!important}#pa-bub{transition:none}.pa-hl{animation:none!important}}
+  @media print{#pa,#pa-bub,#pa-panel{display:none!important}}
+</style>
