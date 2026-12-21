@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro';
+// Projekty Psyche Waves poza Instagramem i publikacjami. Nowy projekt = nowa pozycja tutaj i własna podstrona.
+const projekty = [
+  {
+    href: '/projekty/fala-przy-stole/',
+    nazwa: 'Fala przy stole',
+    status: 'W przygotowaniu · start w 2027',
+    opis: 'Kolacje dla 8–10 osób w wieku 18–30 lat w Krakowie: gotujemy razem, jemy i rozmawiamy przy kartach z pytaniami Placebo. Bez alkoholu, bez presji, z prawem do „pas”.',
+    mina: 'h3-usmiech',
+  },
+];
+---
+<Base tytul="Projekty" opis="Projekty Psyche Waves poza Instagramem: wydarzenia i spotkania, na których psychologia wychodzi z ekranu do ludzi.">
+  <section class="article-head">
+    <div class="wrap">
+      <p class="eyebrow">Poza ekranem</p>
+      <h1>Projekty</h1>
+      <p class="standfirst">Tu psychoedukacja wychodzi z telefonu do ludzi. Każdy projekt najpierw sprawdzamy na małą skalę, a potem poprawiamy na podstawie tego, co mówią uczestnicy.</p>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <ul class="projekty">
+        {projekty.map((p) => (
+          <li class="projekt">
+            <div class="projekt-okl" aria-hidden="true">
+              <img src={`/placebo/${p.mina}.webp`} width="150" height="150" alt="" loading="lazy">
+            </div>
+            <div class="projekt-tresc">
+              <span class="chip">{p.status}</span>
+              <h2><a href={p.href}>{p.nazwa}</a></h2>
+              <p>{p.opis}</p>
+              <span class="projekt-dalej" aria-hidden="true">Zobacz, jak to będzie wyglądać →</span>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>
