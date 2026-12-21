@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { ADRES_PW, ADRES_SS, czescStopsprawdzam, wspolne, przepiszAdres } from '../src/lib/witryny.mjs';
 
 // Działy psychewaves.pl, które na stopsprawdzam.pl przekierowujemy na psychewaves.pl.
-const DZIALY_PW = ['publikacje', 'placebo-junior', 'placebo', 'o-mnie', 'kontakt', 'wspolpraca'];
+const DZIALY_PW = ['publikacje', 'placebo', 'o-mnie', 'kontakt', 'wspolpraca'];
 
 function plikiHtml(katalog) {
   return fs.readdirSync(katalog, { withFileTypes: true }).flatMap((w) => {
@@ -64,15 +64,19 @@ export default function witryny(ust) {
               '/stopsprawdzam/*  /  301',
               `/artykuly  ${ADRES_PW}/publikacje/  301`,
               `/artykuly/*  ${ADRES_PW}/publikacje/:splat  301`,
-              // Dawny adres sklepu Placebo Junior (sklep Junior jest teraz w wyspie Junior na psychewaves.pl).
-              `/sklep/placebo-junior  ${ADRES_PW}/placebo-junior/sklep/  301`,
+              // Placebo Junior wycofane 21.12.2026: stare adresy prowadzą na stronę główną psychewaves.pl.
+              `/sklep/placebo-junior  ${ADRES_PW}/  301`,
+              `/placebo-junior  ${ADRES_PW}/  301`,
+              `/placebo-junior/*  ${ADRES_PW}/  301`,
               ...DZIALY_PW.flatMap((d) => [`/${d}  ${ADRES_PW}/${d}/  301`, `/${d}/*  ${ADRES_PW}/${d}/:splat  301`]),
             ]
           : [
               `/stopsprawdzam  ${ADRES_SS}/  301`,
               `/stopsprawdzam/*  ${ADRES_SS}/  301`,
-              // Dawny adres sklepu Placebo Junior: ma pierwszeństwo przed regułą /sklep/* poniżej.
-              '/sklep/placebo-junior  /placebo-junior/sklep/  301',
+              // Placebo Junior wycofane 21.12.2026; reguła ma pierwszeństwo przed /sklep/* poniżej.
+              '/sklep/placebo-junior  /  301',
+              '/placebo-junior  /  301',
+              '/placebo-junior/*  /  301',
               `/sklep  ${ADRES_SS}/sklep/  301`,
               `/sklep/*  ${ADRES_SS}/sklep/:splat  301`,
             ];

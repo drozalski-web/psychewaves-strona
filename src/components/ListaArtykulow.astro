@@ -2,7 +2,7 @@
 import { artykuly, tematyWPrzygotowaniu, type Odbiorca } from '../lib/tresci';
 interface Props { zKategoria?: boolean; odbiorca?: Odbiorca }
 const { zKategoria = false, odbiorca = 'dorosli' } = Astro.props;
-const baza = odbiorca === 'dzieci' ? '/placebo-junior/' : '/publikacje/';
+const baza = '/publikacje/';
 const posty = await artykuly(odbiorca);
 const tematy = await tematyWPrzygotowaniu(odbiorca);
 ---

@@ -21,8 +21,6 @@ export async function aktualnosci(limit = 3): Promise<Aktualnosc[]> {
   const lista: Aktualnosc[] = [];
 
   for (const p of produkty) {
-    // Produkty Placebo Junior mają własną wyspę (/placebo-junior/) i nie pojawiają się w aktualnościach dla dorosłych.
-    if (p.grupa === 'junior') continue;
     if (p.status !== 'dostepne' || !p.dodano) continue;
     const gadzet = p.rodzaj === 'gadzet';
     lista.push({
