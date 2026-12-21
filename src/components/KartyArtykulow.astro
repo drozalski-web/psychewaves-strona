@@ -1,0 +1,42 @@
+---
+// Lista Publikacji jako karty: okładka, plakietki, „Skrót / Całość” i ostrzeżenie przy tematach wrażliwych.
+import { artykuly } from '../lib/tresci';
+import { spisTresci } from '../lib/spis-tresci';
+const posty = await artykuly('dorosli');
+const zrodla = (n: number) => `${n} ${n === 1 ? 'źródło' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'źródła' : 'źródeł'}`;
+---
+{posty.length > 0 && (
+  <ul class="karty">
+    {posty.map((a) => {
+      const d = a.data;
+      const adres = `/publikacje/${a.id}/`;
+      const spis = d.warstwy ? spisTresci(a.body ?? '') : null;
+      return (
+        <li class="karta-art">
+          <a href={adres} class:list={['karta-okl', d.okladka === 'placebo' ? 'okl-placebo' : 'okl-fala']} tabindex="-1" aria-hidden="true">
+            {d.okladka === 'placebo'
+              ? <img src={`/placebo/${d.mina}.webp`} width="150" height="150" alt="" loading="lazy">
+              : <svg viewBox="0 0 640 90" preserveAspectRatio="none"><path pathLength="1" d="M0 46 L40 30 L66 70 L92 12 L120 82 L146 22 L172 64 L196 36 L222 54 C262 10 302 10 342 46 C382 82 422 82 462 46 C502 14 542 18 582 46 C602 58 622 56 640 46" fill="none" stroke="#4FB3BF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>}
+            <span class="chip">{d.szkic ? 'Szkic' : d.kategoria}</span>
+          </a>
+          <div class="karta-tresc">
+            <h3><a href={adres}>{d.tytul}</a></h3>
+            <p>{d.zajawka}</p>
+            <div class="karta-met">
+              {d.pewnosc && <span class="chip chip-w">Pewność: {d.pewnosc}</span>}
+              {d.zrodla.length > 0 && <span class="chip chip-w">{d.zrodlaDoWeryfikacji ? 'Źródła w weryfikacji' : zrodla(d.zrodla.length)}</span>}
+              {!spis && <span class="chip chip-w">{d.czasCzytania} min czytania</span>}
+            </div>
+            {spis && (
+              <div class="karta-czas">
+                <a href={adres}>Skrót · {spis.minSkrot} min</a>
+                <a href={`${adres}?tryb=calosc`}>Całość · {spis.minCalosc} min</a>
+              </div>
+            )}
+            {d.szybkieWyjscie && <p class="karta-uwaga"><span aria-hidden="true">⚠</span> Temat wrażliwy. W tekście masz przycisk „Wyjdź szybko”.</p>}
+          </div>
+        </li>
+      );
+    })}
+  </ul>
+)}

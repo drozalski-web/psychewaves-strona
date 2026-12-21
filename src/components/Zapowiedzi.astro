@@ -1,0 +1,25 @@
+---
+// „Wkrótce” jako zaproszenie: tematy z kolejki (src/data/tematy.yml) i przycisk do newslettera albo Instagrama.
+// Bez liczników i śledzenia: przycisk to zwykły link.
+import { tematyWPrzygotowaniu } from '../lib/tresci';
+import { ZAPISY_AKTYWNE } from '../lib/zapisy';
+const tematy = await tematyWPrzygotowaniu('dorosli');
+const cel = ZAPISY_AKTYWNE ? '#newsletter' : 'https://www.instagram.com/psychewaves.pl/';
+const zewn = !ZAPISY_AKTYWNE;
+---
+{tematy.length > 0 && (
+  <div class="zapowiedzi">
+    <img class="zap-placebo" src="/placebo/h4-zdziwienie.webp" width="150" height="150" alt="" aria-hidden="true" loading="lazy">
+    <p class="eyebrow">Wkrótce</p>
+    <h2 class="h-sec">Co mam napisać najpierw?</h2>
+    <p class="zap-lead">{ZAPISY_AKTYWNE ? 'Zapisz się, a dam znać, gdy któryś z tych tekstów będzie gotowy.' : 'Napisz mi na Instagramie, który temat chcesz przeczytać najpierw.'}</p>
+    <ul>
+      {tematy.map((t) => (
+        <li>
+          <div><b>{t.tytul}</b><span>{t.kategoria}</span></div>
+          <a class="zap-btn" href={cel} aria-label={`Chcę to przeczytać: ${t.tytul}`} {...(zewn ? { target: '_blank', rel: 'noopener' } : {})}>Chcę to przeczytać</a>
+        </li>
+      ))}
+    </ul>
+  </div>
+)}

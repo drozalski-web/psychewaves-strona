@@ -25,6 +25,12 @@ const artykuly = defineCollection({
     szybkieWyjscie: z.boolean().default(false),
     // ramka „Jak powstał ten tekst”: kto recenzował (puste = brak recenzji zewnętrznej)
     recenzja: z.string().optional(),
+    // karta na liście Publikacji: okładka „fala” (tematy kliniczne) albo „placebo” (mity, krytyczne czytanie nauki)
+    okladka: z.enum(['fala', 'placebo']).default('fala'),
+    // mina Placebo na okładce (plik w public/placebo/); nigdy przy tematach o kryzysie
+    mina: z.enum(['h1-deadpan', 'h2-sceptyk', 'h3-usmiech', 'h4-zdziwienie']).default('h2-sceptyk'),
+    // poziom pewności na karcie, np. „wiemy / badania sugerują”; puste = plakietki nie ma
+    pewnosc: z.string().optional(),
   }),
 });
 

@@ -8,6 +8,8 @@ temat: eeg-biofeedback
 szkic: false
 zrodlaDoWeryfikacji: false
 warstwy: true
+okladka: placebo
+mina: h2-sceptyk
 zrodla:
   - "Buzsáki, G., Anastassiou, C. A., Koch, C. (2012). The origin of extracellular fields and currents – EEG, ECoG, LFP and spikes. <em>Nature Reviews Neuroscience</em>, 13(6), 407–420. doi:10.1038/nrn3241. <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC4907333/\" target=\"_blank\" rel=\"noopener\">PMC</a>"
   - "Badrakalimuthu, V. R., Swamiraju, R., de Waal, H. (2011). EEG w praktyce psychiatrycznej: wykonywać czy nie wykonywać? <em>Psychiatria po Dyplomie</em>, 8(3), 61–69 (przekład z: <em>Advances in Psychiatric Treatment</em>, 17, 114–121), z komentarzem W. Szelenbergera."
