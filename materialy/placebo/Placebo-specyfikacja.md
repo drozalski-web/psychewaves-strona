@@ -11,7 +11,7 @@ Wersja 1.1 · 17.11.2026 · status: robocza, do akceptacji Daniela. Specyfikacja
 | Rola w marce | Przewodnik po dowodach i znak rzetelności Psyche Waves |
 | Hasło | „Skąd to wiemy?” |
 | Osobowość | Sucho, życzliwie, sceptycznie, cierpliwie. Mało słów. |
-| Odbiorcy | Główni: dorośli i studenci psychologii. Poboczni: dzieci i rodzice (linia „Placebo Junior”). |
+| Odbiorcy | Dorośli i studenci psychologii (linia dla dzieci „Placebo Junior” wycofana 21.12.2026). |
 | Powiązanie z marką | Czapka EEG i turkus łączą go z falą Psyche Waves. Hasło uosabia „Ze źródłami.”. Nie zastępuje Wodnika (archetypu) ani logo. |
 | Warianty | A: bez ubrania (domyślny). B: w fartuchu laboratoryjnym. |
 
@@ -51,7 +51,7 @@ Postać jest asymetryczna: kolczyk w uchu, naszywka i gest dłoni mają stałą 
 ## 4. Wariant A: bez ubrania (domyślny)
 
 - Sam szczur z czapką EEG, bez żadnych ubrań, plakietek, napisów i logo (żadnego tekstu w ogóle).
-- Używany wszędzie, gdzie nie ma powodu na wariant B: rolki, karuzele, strona, outro, naklejki, karty pracy dla dzieci, materiały Placebo Junior.
+- Używany wszędzie, gdzie nie ma powodu na wariant B: rolki, karuzele, strona, outro, naklejki.
 - Jedyny wariant dozwolony przy poważnych tematach (mina `h6-powaga`).
 
 ## 5. Wariant B: w fartuchu laboratoryjnym

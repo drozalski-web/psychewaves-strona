@@ -111,5 +111,5 @@ Do projektu `stopsprawdzam` nic nie dodajesz.
 
 - Funkcja przyjmuje zapisy tylko z psychewaves.pl (i podglądów jego projektu), ma ukryte pole pułapkę na boty i nie ujawnia, kto już jest zapisany.
 - Nie ma limitu zapisów z jednego adresu IP. Ktoś mógłby wpisywać cudze adresy, ale dostaną one tylko jedną wiadomość z prośbą o potwierdzenie i na tym koniec. Jeśli to się zacznie nadużywać, dodamy CAPTCHA.
-- Dotychczasowe formularze „Powiadom mnie” (sklep, Placebo Junior) nadal zbierają adresy w Netlify i niczego nie wysyłają. Nie importujemy ich do Brevo bez nowej zgody, bo ludzie zgodzili się na inne wiadomości.
+- Dotychczasowe formularze „Powiadom mnie” (sklep; dawniej też Placebo Junior, wycofane 21.12.2026) nadal zbierają adresy w Netlify i niczego nie wysyłają. Nie importujemy ich do Brevo bez nowej zgody, bo ludzie zgodzili się na inne wiadomości.
 - Mini-kurs #stopsprawdzam jest wstrzymany. Jeśli wróci, dojdzie druga lista, formularz na stopsprawdzam.pl i automatyzacja z siedmioma mailami.
