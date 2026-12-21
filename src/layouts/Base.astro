@@ -21,6 +21,7 @@ import '@fontsource/inter/latin-ext-700-italic.css';
 import '../styles/global.css';
 import { NA_STOPSPRAWDZAM, ADRES_PW, ADRES_SS } from '../lib/witryna';
 import { SKLEP_OTWARTY } from '../data/sklep-config';
+import PlaceboPrzewodnik from '../components/PlaceboPrzewodnik.astro';
 
 interface Props {
   tytul?: string;
@@ -272,5 +273,7 @@ const aktywny = (href: string) => href === aktywnyHref;
       <p>{junior ? 'Materiały dla dorosłych pracujących z dziećmi. Treści edukacyjne; nie zastępują konsultacji ze specjalistą.' : 'Treści edukacyjne; nie zastępują konsultacji ze specjalistą.'}</p>
     </div>
   </footer>
+  {/* Placebo-przewodnik tylko na psychewaves.pl dla dorosłych (nie w Placebo Junior i nie na stopsprawdzam.pl) */}
+  {!NA_STOPSPRAWDZAM && !junior && <PlaceboPrzewodnik />}
 </body>
 </html>
