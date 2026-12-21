@@ -11,7 +11,7 @@ Sklep ruszy w czterech etapach. Dziś jesteśmy w etapie 0.
 | 0 · Showroom (teraz) | Wzory z mockupów, filtry, przycisk „Chcę to”, zapis na listę. Brak cen i koszyka. | Wycena od drukarni i próbki wybranych wzorów |
 | 1 · Przedsprzedaż | Ten sam katalog z cenami i terminem. Płatność z góry za zamówienie na wzory z największą liczbą zapisów. | Dopięte formalności sprzedaży i regulamin |
 | 2 · Sprzedaż na zamówienie | Pełny koszyk, rozmiary, wysyłka bezpośrednio z drukarni z kartką Psyche Waves w paczce. | Stabilny czas realizacji i zwroty |
-| 3 · Rozbudowa | Nowe linie (np. świąteczna), edycje limitowane, gadżety z Placebo (np. naklejki). | Wyniki sprzedaży |
+| 3 · Rozbudowa | Nowe linie (bez świątecznych), edycje limitowane, gadżety z Placebo (np. naklejki). | Wyniki sprzedaży |
 
 Próg zapisów potrzebny do przejścia z etapu 0 do 1 ustalimy po wycenie, bo zależy od kosztów próbek. Nie podaję liczby z góry.
 
