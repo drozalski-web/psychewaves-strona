@@ -79,7 +79,7 @@ const faq = [
       </ul>
       <div class="btns" style="margin-top:22px">
         <a class="btn primary" href="https://www.instagram.com/psychewaves.pl/" target="_blank" rel="noopener">Obserwuj, żeby nie przegapić zapisów</a>
-        <a class="btn" href="#talia">Wylosuj pytanie</a>
+        <a class="btn" href="#talia">Zobacz pytania</a>
       </div>
       </div>
       <div class="fala-grafika">
@@ -130,7 +130,7 @@ const faq = [
         <p>W cenie: wykład z ćwiczeniami, składniki, kolacja i pakiet startowy.</p>
         <div class="fala-rez-dol">
           <a class="btn primary" href="https://www.instagram.com/psychewaves.pl/" target="_blank" rel="noopener">Daj znać, że chcesz przyjść</a>
-          <img src="/placebo/h3-usmiech.webp" width="96" height="96" alt="" loading="lazy">
+          <span class="fala-mina fala-mina-duza" aria-hidden="true"><img src="/placebo/h3-usmiech.webp" width="96" height="96" alt="" loading="lazy"></span>
         </div>
       </aside>
     </div>
@@ -139,20 +139,19 @@ const faq = [
   <section class="tight fala-graj">
     <div class="wrap fala-graj-uklad">
       <div class="fala-pole" id="talia">
-        <p class="eyebrow">Wypróbuj talię</p>
-        <h2 class="h-sec">Wylosuj kartę</h2>
-        <p class="muted" style="margin-top:8px">Trzy rundy, w każdej jedna karta na osobę. Zawsze możesz powiedzieć „pas”.</p>
-        <div class="fala-losuj" data-losuj>
-          <div class="fala-rewers" aria-hidden="true"><img src="/placebo/h4-zdziwienie.webp" width="110" height="110" alt="" loading="lazy"></div>
-          <div class="fala-awers" aria-live="polite">
-            {karty.map(([mina, runda, pytanie], i) => (
-              <div class="fala-karta" data-karta hidden={i > 0}>
-                <span class="fala-runda">Runda {i + 1} · {runda}</span>
-                <p>{pytanie}</p>
-              </div>
-            ))}
-            <button type="button" class="btn fala-losuj-btn" data-dalej>Losuj dalej</button>
-          </div>
+        <p class="eyebrow">Talia pytań Placebo</p>
+        <h2 class="h-sec">Pytania z każdej rundy</h2>
+        <p class="muted" style="margin-top:8px">Trzy rundy, w każdej jedna karta na osobę. Zawsze możesz powiedzieć „pas”. Rozwiń rundę, żeby zobaczyć przykładowe pytanie.</p>
+        <div class="fala-rundy">
+          {karty.map(([mina, runda, pytanie], i) => (
+            <details open={i === 0}>
+              <summary>
+                <span class="fala-mina" aria-hidden="true"><img src={`/placebo/${mina}.webp`} width="56" height="56" alt="" loading="lazy"></span>
+                <span><span class="fala-runda">Runda {i + 1}</span><span class="fala-runda-nazwa">{runda}</span></span>
+              </summary>
+              <p>{pytanie}</p>
+            </details>
+          ))}
         </div>
       </div>
       <div class="fala-pole">
@@ -227,17 +226,6 @@ const faq = [
   </section>
 
 <script>
-  // Losowanie karty: kolejna karta z talii (bez JS widać pierwszą).
-  document.querySelectorAll<HTMLElement>('[data-losuj]').forEach((box) => {
-    const karty = [...box.querySelectorAll<HTMLElement>('[data-karta]')];
-    let i = 0;
-    box.querySelector('[data-dalej]')?.addEventListener('click', () => {
-      karty[i].hidden = true;
-      i = (i + 1) % karty.length;
-      karty[i].hidden = false;
-      box.classList.remove('obrot'); void box.offsetWidth; box.classList.add('obrot');
-    });
-  });
   // Wybór stołu: bez JS widać wszystkie opisy.
   document.querySelectorAll<HTMLElement>('[data-zakladki]').forEach((grupa) => {
     const pole = grupa.parentElement!;
