@@ -3,15 +3,16 @@ import Base from '../../layouts/Base.astro';
 // Zapowiedź projektu. Zapisów jeszcze nie ma: przed formularzem potrzebne są superwizor, miejsce,
 // osobna zgoda (art. 9 RODO) na wybór edycji, listy w Brevo i zmiana polityki prywatności.
 const wieczor = [
-  ['0:00', 'Powitanie', 'Zasady stołu, plakietki z imieniem i krótka runda na rozgrzewkę.'],
-  ['0:15', 'Gotowanie w parach', 'Pary zmieniają się co ok. 20 minut, więc porozmawiasz z każdym. Dania są proste: pierogi, tortille, makaron.'],
-  ['1:30', 'Kolacja', 'Jemy razem i rozmawiamy przy kartach z pytaniami Placebo.'],
-  ['2:30', 'Zamknięcie', 'Runda „co dziś zauważam”. Kto chce, dołącza przez link do grupy na WhatsAppie: przepis z wieczoru, tematy i terminy kolejnych kolacji.'],
+  ['0:00', 'Powitanie', 'Telefony wyciszamy i zostawiamy w wyznaczonym miejscu. Zasady stołu, plakietki z imieniem i krótka runda na rozgrzewkę.'],
+  ['0:15', 'Wykład z ćwiczeniami', 'Ok. 40 minut o jednej umiejętności społecznej, na przykład zadawaniu pytań, słuchaniu albo stawianiu granic. Krótko teoria, potem ćwiczymy w grupie.'],
+  ['0:55', 'Gotowanie w parach', 'Część praktyczna: to, o czym mówiliśmy, sprawdzasz w rozmowie. Pary zmieniają się co ok. 20 minut, więc porozmawiasz z każdym. Dania są proste: pierogi, tortille, makaron.'],
+  ['2:00', 'Kolacja', 'Jemy razem i rozmawiamy przy kartach z pytaniami Placebo.'],
+  ['3:00', 'Zamknięcie', 'Runda „co dziś zauważam”. Kto chce, dołącza przez link do grupy na WhatsAppie: przepis z wieczoru, tematy i terminy kolejnych kolacji.'],
 ];
 const edycje = [
-  ['Edycja otwarta', 'Dla wszystkich w wieku 18–30 lat. Lekko, na początek: przyjaźń w dorosłości, nowe miasto, życie w Krakowie.'],
-  ['Edycja LGBTQ+ · safer space', 'Dla osób LGBTQ+. Bezpieczniejsza przestrzeń do mówienia o sobie. Bez zdjęć uczestników.'],
-  ['Edycja dla gejów · safer space', 'Koleżeńsko, nie randkowo: przyjaźń i wsparcie poza aplikacjami i imprezami. Bez zdjęć uczestników.'],
+  ['Stół otwarty', 'Dla wszystkich w wieku 18–30 lat. Dobry na początek, gdy chcesz poznać nowych ludzi w Krakowie i porozmawiać o przyjaźni w dorosłym życiu.'],
+  ['Stół LGBTQ+ · safer space', 'Dla osób LGBTQ+. Możesz mówić o sobie swobodnie i bez tłumaczenia się, a rozmowy dotyczą też wybranej rodziny i relacji.'],
+  ['Stół dla gejów · safer space', 'Koleżeński, nie randkowy. Dla facetów, którzy szukają przyjaźni i rozmowy poza aplikacjami i imprezami.'],
 ];
 const karty = [
   ['h3-usmiech', 'Na początek', 'Co Cię ostatnio zaskoczyło w Krakowie?'],
@@ -24,7 +25,8 @@ const zasady = [
   'Bez oceniania i bez doradzania, jeśli ktoś o to nie prosi.',
   'Każdy może powiedzieć „pas” i nie musi się tłumaczyć.',
   'Szanujemy imiona i zaimki, które ktoś podaje.',
-  'Zdjęcia tylko za zgodą. W edycjach safer space nie robimy zdjęć uczestnikom.',
+  'Telefony są wyciszone i leżą w wyznaczonym miejscu. Skupiamy się na tu i teraz.',
+  'Zdjęcia robi tylko prowadzący albo druga osoba z zespołu, w zapowiedzianym momencie. Każdy sam decyduje, czy jego wizerunek może trafić na stronę.',
   'Wieczór jest bez alkoholu.',
   'Prowadzący może przerwać rozmowę, a jeśli to nie pomoże, poprosić o opuszczenie kolacji.',
 ];
@@ -36,24 +38,26 @@ const format = [
 ];
 const faq = [
   ['Czy muszę mówić o sobie?', 'Nie. Każdą kartę możesz przepuścić, mówiąc „pas”, i nie musisz się tłumaczyć.'],
-  ['Czy to terapia albo kurs?', 'Nie. To spotkanie przy stole. Nikt nie stawia diagnoz i nie prowadzi ćwiczeń terapeutycznych.'],
+  ['Czy to terapia albo kurs?', 'To nie jest terapia. Wykład i ćwiczenia dotyczą umiejętności społecznych, a nie leczenia: nikt nie stawia diagnoz i nie pyta o zdrowie.'],
+  ['Co z telefonem?', 'Na czas wieczoru wyciszasz go i zostawiasz w wyznaczonym miejscu albo w szatni. Dzięki temu łatwiej być tu i teraz.'],
+  ['Czy będą zdjęcia?', 'Tak, ale tylko w jednym, zapowiedzianym momencie wieczoru. Robi je prowadzący albo druga osoba z zespołu. Na stronie i w mediach pokazujemy tylko osoby, które wyraziły na to zgodę.'],
   ['Ile to kosztuje?', 'Cenę podamy razem z zapisami, gdy będziemy znać koszt miejsca z kuchnią.'],
   ['Nie jem mięsa albo czegoś nie mogę jeść.', 'Zapytamy o to w mailu, który potwierdza Twoje miejsce. Nie pytamy o powody.'],
   ['Kiedy ruszą zapisy?', 'Gdy ustalimy miejsce i pierwszy termin. Daję o tym znać na Instagramie @psychewaves.pl.'],
 ];
 ---
-<Base tytul="Fala przy stole" opis="Fala przy stole: kolacje dla 8–10 osób w wieku 18–30 lat w Krakowie. Gotujemy razem, jemy i rozmawiamy przy kartach z pytaniami Placebo. Bez alkoholu. Start w 2027.">
+<Base tytul="Fala przy stole" opis="Fala przy stole: kolacje dla 8–10 osób w wieku 18–30 lat w Krakowie. Krótki wykład o umiejętnościach społecznych, wspólne gotowanie i kolacja przy kartach z pytaniami Placebo. Bez alkoholu. Start w 2027.">
   <section class="article-head fala-head">
     <div class="wrap fala-head-uklad">
       <div>
       <a href="/projekty/" class="back">← Wszystkie projekty</a>
       <p class="eyebrow" style="margin-top:20px">Projekt · w przygotowaniu</p>
       <h1>Fala przy stole</h1>
-      <p class="standfirst">Kolacje dla nieznajomych w Krakowie. Gotujemy razem, jemy i rozmawiamy, a karty z pytaniami Placebo pomagają zacząć. Pierwsze wieczory planujemy w 2027 roku.</p>
+      <p class="standfirst">Kolacje dla nieznajomych w Krakowie. Najpierw krótki wykład o jednej umiejętności społecznej, potem gotujemy razem, jemy i rozmawiamy, a karty z pytaniami Placebo pomagają zacząć. Pierwsze wieczory planujemy w 2027 roku.</p>
       <ul class="fala-chipy" aria-label="W skrócie">
         <li class="chip">8–10 osób</li>
         <li class="chip">18–30 lat</li>
-        <li class="chip">ok. 3 godziny</li>
+        <li class="chip">ok. 3,5 godziny</li>
         <li class="chip">bez alkoholu</li>
         <li class="chip">Kraków</li>
       </ul>
@@ -103,7 +107,7 @@ const faq = [
       <p class="muted" style="margin-top:10px;max-width:62ch">W każdej rundzie wyciągasz jedną kartę i czytasz ją na głos. Zawsze możesz powiedzieć „pas”.</p>
       <ul class="fala-karty">
         {karty.map(([mina, runda, pytanie], i) => (
-          <li style={`--i:${i}`}>
+          <li>
             <img src={`/placebo/${mina}.webp`} width="84" height="84" alt="" loading="lazy">
             <span class="fala-runda">Runda {i + 1}: {runda}</span>
             <p>{pytanie}</p>
@@ -117,6 +121,7 @@ const faq = [
     <div class="wrap">
       <p class="eyebrow">Edycje</p>
       <h2 class="h-sec">Ten sam wieczór, różne stoły</h2>
+      <p class="muted" style="margin-top:10px;max-width:62ch">Przebieg jest zawsze ten sam, a stoły różnią się tym, kto przy nich siada, i tematami rozmów.</p>
       <div class="principles">
         {edycje.map(([t, o]) => <div><h3>{t}</h3><p>{o}</p></div>)}
       </div>
