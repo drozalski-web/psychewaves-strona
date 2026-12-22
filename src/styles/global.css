@@ -831,7 +831,7 @@ h2:hover .udostepnij,.udostepnij:focus-visible{opacity:1}
 .fala-dymek::after{content:"";position:absolute;bottom:-9px;right:46px;border:9px solid transparent;border-top-color:#fff;border-bottom:0}
 .fala-menu-sek{background:#FBFDFD;padding-block:56px}
 .fala-menu-uklad{display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
-@media (min-width:980px){.fala-menu-uklad{grid-template-columns:minmax(0,1fr) 340px;gap:56px;align-items:start}}
+@media (min-width:980px){.fala-menu-uklad{grid-template-columns:minmax(0,1fr) 340px;gap:56px;align-items:center}}
 .fala-menu-tyt{font-size:clamp(2rem,4vw,2.6rem);text-align:center}
 .fala-menu-pod{text-align:center;color:var(--muted);font-family:var(--display);font-style:italic;margin:4px 0 22px}
 .fala-menu{list-style:none;margin:0;padding:0}
