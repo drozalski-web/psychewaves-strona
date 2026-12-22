@@ -3,21 +3,36 @@ import Base from '../../layouts/Base.astro';
 // Zapowiedź projektu. Zapisów jeszcze nie ma: przed formularzem potrzebne są superwizor, miejsce,
 // osobna zgoda (art. 9 RODO) na wybór edycji, listy w Brevo i zmiana polityki prywatności.
 const wieczor = [
-  ['0:00', 'Powitanie', 'Telefony wyciszamy i zostawiamy w wyznaczonym miejscu. Zasady stołu, plakietki z imieniem i krótka runda na rozgrzewkę.'],
+  ['0:00', 'Powitanie', 'Każdy dostaje pakiet startowy. Telefony wyciszamy i zostawiamy w wyznaczonym miejscu. Zasady stołu, plakietki z imieniem i krótka runda na rozgrzewkę.'],
   ['0:15', 'Wykład z ćwiczeniami', 'Ok. 40 minut o jednej umiejętności społecznej, na przykład zadawaniu pytań, słuchaniu albo stawianiu granic. Krótko teoria, potem ćwiczymy w grupie.'],
   ['0:55', 'Gotowanie w parach', 'Część praktyczna: to, o czym mówiliśmy, sprawdzasz w rozmowie. Pary zmieniają się co ok. 20 minut, więc porozmawiasz z każdym. Dania są proste: pierogi, tortille, makaron.'],
   ['2:00', 'Kolacja', 'Jemy razem i rozmawiamy przy kartach z pytaniami Placebo.'],
   ['3:00', 'Zamknięcie', 'Runda „co dziś zauważam”. Kto chce, dołącza przez link do grupy na WhatsAppie: przepis z wieczoru, tematy i terminy kolejnych kolacji.'],
 ];
 const edycje = [
-  ['Stół otwarty', 'Dla wszystkich w wieku 18–30 lat. Dobry na początek, gdy chcesz poznać nowych ludzi w Krakowie i porozmawiać o przyjaźni w dorosłym życiu.'],
-  ['Stół LGBTQ+ · safer space', 'Dla osób LGBTQ+. Możesz mówić o sobie swobodnie i bez tłumaczenia się, a rozmowy dotyczą też wybranej rodziny i relacji.'],
-  ['Stół dla gejów · safer space', 'Koleżeński, nie randkowy. Dla facetów, którzy szukają przyjaźni i rozmowy poza aplikacjami i imprezami.'],
+  ['Stół otwarty', 'Dla wszystkich w wieku 18–30 lat.', [
+    'Poznasz nowych ludzi z Krakowa.',
+    'Masz okazję zbudować nowe relacje, także na dłużej.',
+    'Spędzisz czas przy wspólnym gotowaniu i poćwiczysz wybrane umiejętności społeczne.',
+    'Oswoisz wstyd w rozmowie z nowymi ludźmi i zaczniesz budować pewność siebie.',
+  ]],
+  ['Stół LGBTQ+ · safer space', 'Dla osób LGBTQ+ w wieku 18–30 lat.', [
+    'Poznasz osoby LGBTQ+ z Krakowa i porozmawiasz bez tłumaczenia się.',
+    'Zbudujesz relacje, z których może wyrosnąć wybrana rodzina.',
+    'Poćwiczysz umiejętności społeczne w bezpieczniejszej przestrzeni.',
+    'Zaczniesz budować pewność siebie wśród ludzi, którzy rozumieją Twoje doświadczenia.',
+  ]],
+  ['Stół Kumpli · safer space', 'Koleżeński stół dla gejów w wieku 18–30 lat. Bez randkowania.', [
+    'Znajdziesz kumpli poza aplikacjami i imprezami.',
+    'Porozmawiasz szczerze o przyjaźni, relacjach i presji, z którą mierzy się wielu facetów.',
+    'Poćwiczysz umiejętności społeczne przy wspólnym gotowaniu.',
+    'Zbudujesz pewność siebie w relacjach, które nie zaczynają się od randki.',
+  ]],
 ];
 const karty = [
-  ['h3-usmiech', 'Na początek', 'Co Cię ostatnio zaskoczyło w Krakowie?'],
+  ['h3-usmiech', 'Na początek', 'Jakie jedzenie od razu przenosi Cię do dzieciństwa?'],
   ['h4-zdziwienie', 'Wgląd w siebie', 'Co wychodzi Ci lepiej, niż ludzie myślą?'],
-  ['h2-sceptyk', 'Refleksja', 'Jaki nagłówek ostatnio Cię zirytował? Skąd to wiemy?'],
+  ['h2-sceptyk', 'Refleksja', 'Jaką radę o życiu wszyscy powtarzają, a Ty w nią nie wierzysz? Skąd to wiemy?'],
 ];
 const zasady = [
   'Opowiadaj o swoich wrażeniach, ale bez imion i szczegółów, po których ktoś rozpozna, kto co powiedział. Dotyczy to też grupy na WhatsAppie.',
@@ -60,6 +75,7 @@ const faq = [
         <li class="chip">ok. 3,5 godziny</li>
         <li class="chip">bez alkoholu</li>
         <li class="chip">Kraków</li>
+        <li class="chip">pakiet startowy</li>
       </ul>
       </div>
       <div class="fala-grafika">
@@ -121,9 +137,9 @@ const faq = [
     <div class="wrap">
       <p class="eyebrow">Edycje</p>
       <h2 class="h-sec">Ten sam wieczór, różne stoły</h2>
-      <p class="muted" style="margin-top:10px;max-width:62ch">Przebieg jest zawsze ten sam, a stoły różnią się tym, kto przy nich siada, i tematami rozmów.</p>
+      <p class="muted" style="margin-top:10px;max-width:62ch">Przebieg jest zawsze ten sam, a stoły różnią się tym, kto przy nich siada, tematami rozmów i daniami.</p>
       <div class="principles">
-        {edycje.map(([t, o]) => <div><h3>{t}</h3><p>{o}</p></div>)}
+        {edycje.map(([t, o, korzysci]) => <div class="fala-stol-opis"><h3>{t}</h3><p>{o}</p><ul class="plain">{korzysci.map((k) => <li>{k}</li>)}</ul></div>)}
       </div>
     </div>
   </section>
@@ -140,7 +156,7 @@ const faq = [
     <div class="wrap">
       <div class="fala-nie">
         <h2 class="h-sec">To nie jest terapia</h2>
-        <p>Wieczory prowadzi Daniel, student psychologii, razem z drugą osobą. Nikt przy stole nie stawia diagnoz. Jeśli komuś zrobi się ciężko, prowadzący porozmawia z tą osobą na osobności i pomoże znaleźć wsparcie.</p>
+        <p>Wieczory prowadzi Daniel, student psychologii, razem z drugą osobą. Nikt przy stole nie stawia diagnoz. Jeśli komuś zrobi się ciężko, prowadzący porozmawia z tą osobą na osobności i pomoże znaleźć wsparcie. Jeśli pojawią się wątpliwości albo ciężkie tematy, postaramy się na nie odpowiedzieć.</p>
       </div>
     </div>
   </section>

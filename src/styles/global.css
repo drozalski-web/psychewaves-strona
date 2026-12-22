@@ -823,3 +823,6 @@ h2:hover .udostepnij,.udostepnij:focus-visible{opacity:1}
 .fala-placebo{position:absolute;right:-4%;bottom:-6%;width:44%;height:auto;filter:drop-shadow(0 8px 10px rgba(22,48,79,.18))}
 @media (max-width:899px){.fala-grafika{max-width:320px}}
 @media (prefers-reduced-motion:reduce){.fala-stol-karty{animation:none}}
+
+.fala-stol-opis p{margin-bottom:12px}
+.fala-stol-opis ul.plain li{color:var(--ink);font-size:.97rem}
