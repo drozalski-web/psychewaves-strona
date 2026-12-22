@@ -1,0 +1,243 @@
+---
+import Base from '../../layouts/Base.astro';
+// Zapowiedź projektu. Zapisów jeszcze nie ma: przed formularzem potrzebne są superwizor, miejsce,
+// osobna zgoda (art. 9 RODO) na wybór edycji, listy w Brevo i zmiana polityki prywatności.
+const wieczor = [
+  ['Przystawka', '0:00', 'Powitanie', 'Dostajesz pakiet startowy, odkładasz wyciszony telefon i poznajesz zasady stołu.'],
+  ['Pierwsze danie', '0:15', 'Wykład z ćwiczeniami', 'Ok. 40 minut o jednej umiejętności społecznej, na przykład zadawaniu pytań, słuchaniu albo stawianiu granic.'],
+  ['Danie główne', '0:55', 'Gotowanie w parach', 'Część praktyczna: to, czego się nauczysz, sprawdzasz w rozmowie. Pary zmieniają się co ok. 20 minut.'],
+  ['Deser', '2:00', 'Kolacja przy kartach Placebo', 'Trzy rundy pytań. Zawsze możesz powiedzieć „pas”.'],
+  ['Na wynos', '3:00', 'Grupa na WhatsAppie', 'Kto chce, dołącza przez link: przepis z wieczoru, tematy i terminy kolejnych kolacji.'],
+];
+const edycje = [
+  ['Stół otwarty', 'Dla wszystkich w wieku 18–30 lat.', [
+    'Poznasz nowych ludzi z Krakowa.',
+    'Masz okazję zbudować nowe relacje, także na dłużej.',
+    'Spędzisz czas przy wspólnym gotowaniu i poćwiczysz wybrane umiejętności społeczne.',
+    'Oswoisz wstyd w rozmowie z nowymi ludźmi i zaczniesz budować pewność siebie.',
+  ]],
+  ['Stół LGBTQ+ · safer space', 'Dla osób LGBTQ+ w wieku 18–30 lat.', [
+    'Poznasz osoby LGBTQ+ z Krakowa i porozmawiasz bez tłumaczenia się.',
+    'Zbudujesz relacje, z których może wyrosnąć wybrana rodzina.',
+    'Poćwiczysz umiejętności społeczne w bezpieczniejszej przestrzeni.',
+    'Zaczniesz budować pewność siebie wśród ludzi, którzy rozumieją Twoje doświadczenia.',
+  ]],
+  ['Stół Kumpli · safer space', 'Koleżeński stół dla gejów w wieku 18–30 lat. Bez randkowania.', [
+    'Znajdziesz kumpli poza aplikacjami i imprezami.',
+    'Porozmawiasz szczerze o przyjaźni, relacjach i presji, z którą mierzy się wielu facetów.',
+    'Poćwiczysz umiejętności społeczne przy wspólnym gotowaniu.',
+    'Zbudujesz pewność siebie w relacjach, które nie zaczynają się od randki.',
+  ]],
+];
+const karty = [
+  ['h3-usmiech', 'Na początek', 'Jakie jedzenie od razu przenosi Cię do dzieciństwa?'],
+  ['h4-zdziwienie', 'Wgląd w siebie', 'Co wychodzi Ci lepiej, niż ludzie myślą?'],
+  ['h2-sceptyk', 'Refleksja', 'Jaką radę o życiu wszyscy powtarzają, a Ty w nią nie wierzysz? Skąd to wiemy?'],
+];
+const zasady = [
+  'Opowiadaj o swoich wrażeniach, ale bez imion i szczegółów, po których ktoś rozpozna, kto co powiedział. Dotyczy to też grupy na WhatsAppie.',
+  'Nie mówimy nikomu spoza stołu, kto był na kolacji.',
+  'Bez oceniania i bez doradzania, jeśli ktoś o to nie prosi.',
+  'Każdy może powiedzieć „pas” i nie musi się tłumaczyć.',
+  'Szanujemy imiona i zaimki, które ktoś podaje.',
+  'Telefony są wyciszone i leżą w wyznaczonym miejscu. Skupiamy się na tu i teraz.',
+  'Zdjęcia robi tylko prowadzący albo druga osoba z zespołu, w zapowiedzianym momencie. Każdy sam decyduje, czy jego wizerunek może trafić na stronę.',
+  'Wieczór jest bez alkoholu.',
+  'Prowadzący może przerwać rozmowę, a jeśli to nie pomoże, poprosić o opuszczenie kolacji.',
+];
+const format = [
+  ['w', 'Wiemy', 'W 2024 r. 8% dorosłych Polaków czuło się osamotnionych bardzo często lub zawsze, dwa razy więcej niż w 2017 r. Najczęściej osoby w wieku 18–34 lat, a wśród uczniów i studentów 17%.', 'CBOS, Komunikat z badań nr 115/2024 „Kto jest najbardziej narażony na samotność?”', 'https://www.cbos.pl/SPISKOM.POL/2024/K_115_24.PDF'],
+  ['', 'Badania sugerują', 'Osoby, które częściej jedzą wspólnie z innymi, częściej czują się związane z ludźmi wokół siebie.', 'Dunbar, R. I. M. (2017). Breaking Bread: the Functions of Social Eating. Adaptive Human Behavior and Physiology, 3, 198–211.', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6979515/'],
+  ['', 'Badania sugerują', 'Żeby ze znajomego zrobił się kolega, potrzeba ok. 50 godzin wspólnego czasu, a do bliskiej przyjaźni ponad 200. Jedna kolacja to dopiero początek, dlatego po niej zostaje grupa i kolejne terminy.', 'Hall, J. A. (2019). How many hours does it take to make a friend? Journal of Social and Personal Relationships.', 'https://news.ku.edu/2018/03/06/study-reveals-number-hours-it-takes-make-friend'],
+  ['h', 'Hipoteza', 'Że prowadzona kolacja z kartami pomaga poznawać ludzi, dopiero sprawdzamy. Po każdym wieczorze pytamy uczestników, jak było, i na tej podstawie poprawiamy format.', 'Psyche Waves, pilotaż 2027.', ''],
+];
+const faq = [
+  ['Czy muszę mówić o sobie?', 'Nie. Każdą kartę możesz przepuścić, mówiąc „pas”, i nie musisz się tłumaczyć.'],
+  ['Czy to terapia albo kurs?', 'To nie jest terapia. Wykład i ćwiczenia dotyczą umiejętności społecznych, a nie leczenia: nikt nie stawia diagnoz i nie pyta o zdrowie.'],
+  ['Co z telefonem?', 'Na czas wieczoru wyciszasz go i zostawiasz w wyznaczonym miejscu albo w szatni. Dzięki temu łatwiej być tu i teraz.'],
+  ['Czy będą zdjęcia?', 'Tak, ale tylko w jednym, zapowiedzianym momencie wieczoru. Robi je prowadzący albo druga osoba z zespołu. Na stronie i w mediach pokazujemy tylko osoby, które wyraziły na to zgodę.'],
+  ['Ile to kosztuje?', 'Cenę podamy razem z zapisami, gdy będziemy znać koszt miejsca z kuchnią.'],
+  ['Nie jem mięsa albo czegoś nie mogę jeść.', 'Zapytamy o to w mailu, który potwierdza Twoje miejsce. Nie pytamy o powody.'],
+  ['Kiedy ruszą zapisy?', 'Gdy ustalimy miejsce i pierwszy termin. Daję o tym znać na Instagramie @psychewaves.pl.'],
+];
+---
+<Base tytul="Fala przy stole" opis="Fala przy stole: kolacje dla 8–10 osób w wieku 18–30 lat w Krakowie. Krótki wykład o umiejętnościach społecznych, wspólne gotowanie i kolacja przy kartach z pytaniami Placebo. Bez alkoholu. Start w 2027.">
+  <section class="article-head fala-head">
+    <div class="wrap fala-head-uklad">
+      <div>
+      <a href="/projekty/" class="back">← Wszystkie projekty</a>
+      <p class="eyebrow" style="margin-top:20px">Projekt · w przygotowaniu</p>
+      <h1>Fala przy stole</h1>
+      <p class="standfirst">Poznasz nowych ludzi w Krakowie bez presji. Na krótkim wykładzie nauczysz się jednej umiejętności społecznej, a przy wspólnym gotowaniu i kolacji od razu ją przećwiczysz. Nie musisz wymyślać tematów: karty z pytaniami Placebo pomogą Ci zacząć rozmowę. Pierwsze wieczory już w 2027 roku.</p>
+      <ul class="fala-chipy" aria-label="W skrócie">
+        <li class="chip">8–10 osób</li>
+        <li class="chip">18–30 lat</li>
+        <li class="chip">ok. 3,5 godziny</li>
+        <li class="chip">bez alkoholu</li>
+        <li class="chip">Kraków</li>
+        <li class="chip">pakiet startowy</li>
+      </ul>
+      <div class="btns" style="margin-top:22px">
+        <a class="btn primary" href="https://www.instagram.com/psychewaves.pl/" target="_blank" rel="noopener">Obserwuj, żeby nie przegapić zapisów</a>
+        <a class="btn" href="#talia">Zobacz pytania</a>
+      </div>
+      </div>
+      <div class="fala-grafika">
+        <p class="fala-dymek">Przy tym stole nikt nie musi wymyślać tematów.</p>
+        <svg class="fala-stol" viewBox="0 0 400 400" role="img" aria-label="Okrągły stół z dziesięcioma talerzami, na środku karty z pytaniami">
+          <defs><radialGradient id="blat" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#24456E"/><stop offset="1" stop-color="#16304F"/></radialGradient></defs>
+          <circle cx="200" cy="200" r="168" fill="#fff" opacity=".7"/>
+          <circle cx="200" cy="200" r="152" fill="url(#blat)"/>
+          <path d="M70 214 C100 190 128 190 156 210 C184 230 212 230 240 210 C268 190 300 190 330 214" fill="none" stroke="#4FB3BF" stroke-width="5" stroke-linecap="round" opacity=".35"/>
+          <g><circle cx="200" cy="82" r="25" fill="#fff"/><circle cx="200" cy="82" r="16" fill="#E9F3F6" stroke="#4FB3BF" stroke-width="2"/></g>
+          <g><circle cx="269" cy="105" r="25" fill="#fff"/><circle cx="269" cy="105" r="16" fill="#E9F3F6" stroke="#4FB3BF" stroke-width="2"/></g>
+          <g><circle cx="312" cy="164" r="25" fill="#fff"/><circle cx="312" cy="164" r="16" fill="#E9F3F6" stroke="#4FB3BF" stroke-width="2"/></g>
+          <g><circle cx="312" cy="236" r="25" fill="#fff"/><circle cx="312" cy="236" r="16" fill="#E9F3F6" stroke="#4FB3BF" stroke-width="2"/></g>
+          <g><circle cx="269" cy="295" r="25" fill="#fff"/><circle cx="269" cy="295" r="16" fill="#E9F3F6" stroke="#4FB3BF" stroke-width="2"/></g>
+          <g><circle cx="200" cy="318" r="25" fill="#fff"/><circle cx="200" cy="318" r="16" fill="#E9F3F6" stroke="#4FB3BF" stroke-width="2"/></g>
+          <g><circle cx="131" cy="295" r="25" fill="#fff"/><circle cx="131" cy="295" r="16" fill="#E9F3F6" stroke="#4FB3BF" stroke-width="2"/></g>
+          <g><circle cx="88" cy="236" r="25" fill="#fff"/><circle cx="88" cy="236" r="16" fill="#E9F3F6" stroke="#4FB3BF" stroke-width="2"/></g>
+          <g><circle cx="88" cy="164" r="25" fill="#fff"/><circle cx="88" cy="164" r="16" fill="#E9F3F6" stroke="#4FB3BF" stroke-width="2"/></g>
+          <g><circle cx="131" cy="105" r="25" fill="#fff"/><circle cx="131" cy="105" r="16" fill="#E9F3F6" stroke="#4FB3BF" stroke-width="2"/></g>
+          <g class="fala-stol-karty">
+            <rect x="160" y="160" width="58" height="80" rx="8" fill="#fff" transform="rotate(-14 189 200)"/>
+            <rect x="172" y="158" width="58" height="80" rx="8" fill="#E9F3F6" transform="rotate(4 201 198)"/>
+            <rect x="184" y="162" width="58" height="80" rx="8" fill="#fff" transform="rotate(18 213 202)"/>
+            <path d="M196 206 C204 198 212 198 220 206 C228 214 236 214 244 206" fill="none" stroke="#4FB3BF" stroke-width="4" stroke-linecap="round" transform="rotate(18 213 202)"/>
+          </g>
+        </svg>
+        <img class="fala-placebo" src="/placebo/front.webp" width="704" height="920" alt="" loading="eager">
+      </div>
+    </div>
+  </section>
+
+  <section class="fala-menu-sek">
+    <div class="wrap fala-menu-uklad">
+      <div>
+        <h2 class="fala-menu-tyt">Menu wieczoru</h2>
+        <p class="fala-menu-pod">ok. 3,5 godziny, bez alkoholu</p>
+        <ol class="fala-menu">
+          {wieczor.map(([kurs, czas, t, o]) => (
+            <li><span class="fala-kurs">{kurs}</span><div><h3>{t}</h3><p>{o}</p></div><time>{czas}</time></li>
+          ))}
+        </ol>
+      </div>
+      <aside class="fala-rezerwacja" aria-label="Najbliższy wieczór">
+        <p class="eyebrow">Najbliższy wieczór</p>
+        <h3>Pierwsze kolacje w 2027</h3>
+        <p>Termin i miejsce podamy razem z zapisami.</p>
+        <p class="fala-cena">Cena wkrótce</p>
+        <p>W cenie: wykład z ćwiczeniami, składniki, kolacja i pakiet startowy.</p>
+        <div class="fala-rez-dol">
+          <a class="btn primary" href="https://www.instagram.com/psychewaves.pl/" target="_blank" rel="noopener">Daj znać, że chcesz przyjść</a>
+          <span class="fala-mina fala-mina-duza" aria-hidden="true"><img src="/placebo/h3-usmiech.webp" width="96" height="96" alt="" loading="lazy"></span>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="tight fala-graj">
+    <div class="wrap fala-graj-uklad">
+      <div class="fala-pole" id="talia">
+        <p class="eyebrow">Talia pytań Placebo</p>
+        <h2 class="h-sec">Pytania z każdej rundy</h2>
+        <p class="muted" style="margin-top:8px">Trzy rundy, w każdej jedna karta na osobę. Zawsze możesz powiedzieć „pas”. Rozwiń rundę, żeby zobaczyć przykładowe pytanie.</p>
+        <div class="fala-rundy">
+          {karty.map(([mina, runda, pytanie], i) => (
+            <details open={i === 0}>
+              <summary>
+                <span class="fala-mina" aria-hidden="true"><img src={`/placebo/${mina}.webp`} width="56" height="56" alt="" loading="lazy"></span>
+                <span><span class="fala-runda">Runda {i + 1}</span><span class="fala-runda-nazwa">{runda}</span></span>
+              </summary>
+              <p>{pytanie}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+      <div class="fala-pole">
+        <p class="eyebrow">Wybierz stół</p>
+        <h2 class="h-sec">Ten sam wieczór, różne stoły</h2>
+        <p class="muted" style="margin-top:8px">Stoły różnią się tym, kto przy nich siada, tematami rozmów i daniami.</p>
+        <div class="fala-zakladki" role="group" aria-label="Stoły" data-zakladki hidden>
+          {edycje.map(([t], i) => <button type="button" class="fala-zakl" aria-pressed={i === 0 ? 'true' : 'false'} data-zakl={i}>{t.split(' · ')[0]}</button>)}
+        </div>
+        {edycje.map(([t, o, korzysci], i) => (
+          <div class="fala-stol-opis" data-panel={i}>
+            <h3>{t}</h3>
+            <p>{o}</p>
+            <ul class="plain">{korzysci.map((k) => <li>{k}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="wrap">
+      <p class="eyebrow">Zasady stołu</p>
+      <h2 class="h-sec">Czytamy je na początku każdego wieczoru</h2>
+      <ol class="fala-zasady">{zasady.map((z) => <li>{z}</li>)}</ol>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="wrap">
+      <div class="fala-nie">
+        <h2 class="h-sec">To nie jest terapia</h2>
+        <p>Wieczory prowadzi Daniel, student psychologii, razem z drugą osobą. Nikt przy stole nie stawia diagnoz. Jeśli komuś zrobi się ciężko, prowadzący porozmawia z tą osobą na osobności i pomoże znaleźć wsparcie. Jeśli pojawią się wątpliwości albo ciężkie tematy, postaramy się na nie odpowiedzieć.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="wrap">
+      <p class="eyebrow">Skąd ten format?</p>
+      <h2 class="h-sec">Co wiemy, a co dopiero sprawdzamy</h2>
+      <div class="fala-dowody">
+        {format.map(([k, etykieta, tekst, zrodlo, link]) => (
+          <div>
+            <span class:list={['claim', k]}>{etykieta}</span>
+            <p>{tekst}</p>
+            <p class="fala-zrodlo">{link ? <a href={link} target="_blank" rel="noopener">{zrodlo}</a> : zrodlo}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="wrap">
+      <p class="eyebrow">Pytania</p>
+      <h2 class="h-sec">Zanim się zapiszesz</h2>
+      <div class="fala-faq">
+        {faq.map(([p, o]) => <details><summary>{p}</summary><p>{o}</p></details>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="fala-cta">
+    <div class="wrap fala-cta-uklad">
+      <div>
+        <h2>Pierwsze wieczory w 2027</h2>
+        <p>Obserwuj @psychewaves.pl, a dowiesz się o zapisach jako jedna z pierwszych osób.</p>
+      </div>
+      <a class="btn fala-cta-btn" href="https://www.instagram.com/psychewaves.pl/" target="_blank" rel="noopener">Obserwuj na Instagramie</a>
+    </div>
+  </section>
+
+<script>
+  // Wybór stołu: bez JS widać wszystkie opisy.
+  document.querySelectorAll<HTMLElement>('[data-zakladki]').forEach((grupa) => {
+    const pole = grupa.parentElement!;
+    const panele = [...pole.querySelectorAll<HTMLElement>('[data-panel]')];
+    const przyciski = [...grupa.querySelectorAll<HTMLButtonElement>('[data-zakl]')];
+    const pokaz = (n: number) => {
+      panele.forEach((p, j) => (p.hidden = j !== n));
+      przyciski.forEach((b, j) => b.setAttribute('aria-pressed', String(j === n)));
+    };
+    grupa.hidden = false;
+    przyciski.forEach((b, j) => b.addEventListener('click', () => pokaz(j)));
+    pokaz(0);
+  });
+</script>
+</Base>
