@@ -1,9 +1,8 @@
 ---
-// Akcja #stopsprawdzam: łączy krytyczne czytanie psychologii, Placebo, publikacje i odzież.
+// Akcja #stopsprawdzam: łączy krytyczne czytanie psychologii, Placebo i publikacje.
 // Na stopsprawdzam.pl ta strona jest stroną główną (zob. src/lib/witryny.mjs).
 import Base from '../layouts/Base.astro';
 import Separator from '../components/Separator.astro';
-import { NA_STOPSPRAWDZAM } from '../lib/witryna';
 
 const pytania = [
   ['Kto to mówi?', 'Badacz, lekarz, influencer czy firma, która coś sprzedaje? To jeszcze nie przesądza o prawdzie, ale mówi, czego się spodziewać.'],
@@ -23,7 +22,6 @@ const sygnaly = [
 const gdzie = [
   ['Publikacje', 'Każda teza ma plakietkę pewności, a każdy tekst kończy się pełną bibliografią.', '/publikacje/', 'Czytaj publikacje'],
   ['Placebo', 'Szczur w czapce EEG, który przy każdej tezie pyta „skąd to wiemy?”. Twarz akcji.', '/placebo/', 'Poznaj Placebo'],
-  ['Odzież', 'Na każdej koszulce, bluzie i torbie jest znak #stopsprawdzam. Sklep jest jeszcze w budowie.', '/sklep/', 'Zobacz sklep'],
 ];
 ---
 <Base tytul="#stopsprawdzam" opis="#stopsprawdzam: zanim uwierzysz w nagłówek o psychologii albo podasz go dalej, zatrzymaj się i sprawdź. Pięć pytań Placebo i poziomy pewności.">
@@ -35,9 +33,7 @@ const gdzie = [
         <p class="lead">Zanim uwierzysz w nagłówek o psychologii albo podasz go dalej, zatrzymaj się na chwilę i sprawdź. Nie chodzi o to, żeby nie wierzyć w nic. Chodzi o to, żeby wiedzieć, <strong>jak bardzo</strong> można w coś wierzyć.</p>
         <div class="btns">
           <a class="btn primary" href="#pytania">Pięć pytań</a>
-          {NA_STOPSPRAWDZAM
-            ? <a class="btn" href="/sklep/odziez/">Odzież i torby</a>
-            : <a class="btn" href="/publikacje/">Czytaj publikacje</a>}
+          <a class="btn" href="/publikacje/">Czytaj publikacje</a>
         </div>
       </div>
       <img class="pl-hero-img" src="/placebo/front.webp" width="469" height="613" alt="Placebo: biały szczur w turkusowej czapce EEG, unosi jedną dłoń jak mały wykładowca" fetchpriority="high">
@@ -87,7 +83,7 @@ const gdzie = [
   <section class="tight">
     <div class="wrap">
       <p class="eyebrow">Gdzie spotkasz #stopsprawdzam</p>
-      <h2 class="h-sec">Jedna akcja, trzy miejsca</h2>
+      <h2 class="h-sec">Jedna akcja, dwa miejsca</h2>
       <div class="principles boxed">
         {gdzie.map(([t, o, href, cta]) => <div><h3>{t}</h3><p>{o}</p><a class="sp-link" href={href}>{cta} →</a></div>)}
       </div>

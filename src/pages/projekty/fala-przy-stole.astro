@@ -3,11 +3,11 @@ import Base from '../../layouts/Base.astro';
 // Zapowiedź projektu. Zapisów jeszcze nie ma: przed formularzem potrzebne są superwizor, miejsce,
 // osobna zgoda (art. 9 RODO) na wybór edycji, listy w Brevo i zmiana polityki prywatności.
 const wieczor = [
-  ['0:00', 'Powitanie', 'Każdy dostaje pakiet startowy. Telefony wyciszamy i zostawiamy w wyznaczonym miejscu. Zasady stołu, plakietki z imieniem i krótka runda na rozgrzewkę.'],
-  ['0:15', 'Wykład z ćwiczeniami', 'Ok. 40 minut o jednej umiejętności społecznej, na przykład zadawaniu pytań, słuchaniu albo stawianiu granic. Krótko teoria, potem ćwiczymy w grupie.'],
-  ['0:55', 'Gotowanie w parach', 'Część praktyczna: to, o czym mówiliśmy, sprawdzasz w rozmowie. Pary zmieniają się co ok. 20 minut, więc porozmawiasz z każdym.'],
-  ['2:00', 'Kolacja', 'Jemy razem i rozmawiamy przy kartach z pytaniami Placebo.'],
-  ['3:00', 'Zamknięcie', 'Runda „co dziś zauważam”. Kto chce, dołącza przez link do grupy na WhatsAppie: przepis z wieczoru, tematy i terminy kolejnych kolacji.'],
+  ['Przystawka', '0:00', 'Powitanie', 'Dostajesz pakiet startowy, odkładasz wyciszony telefon i poznajesz zasady stołu.'],
+  ['Pierwsze danie', '0:15', 'Wykład z ćwiczeniami', 'Ok. 40 minut o jednej umiejętności społecznej, na przykład zadawaniu pytań, słuchaniu albo stawianiu granic.'],
+  ['Danie główne', '0:55', 'Gotowanie w parach', 'Część praktyczna: to, czego się nauczysz, sprawdzasz w rozmowie. Pary zmieniają się co ok. 20 minut.'],
+  ['Deser', '2:00', 'Kolacja przy kartach Placebo', 'Trzy rundy pytań. Zawsze możesz powiedzieć „pas”.'],
+  ['Na wynos', '3:00', 'Grupa na WhatsAppie', 'Kto chce, dołącza przez link: przepis z wieczoru, tematy i terminy kolejnych kolacji.'],
 ];
 const edycje = [
   ['Stół otwarty', 'Dla wszystkich w wieku 18–30 lat.', [
@@ -77,8 +77,13 @@ const faq = [
         <li class="chip">Kraków</li>
         <li class="chip">pakiet startowy</li>
       </ul>
+      <div class="btns" style="margin-top:22px">
+        <a class="btn primary" href="https://www.instagram.com/psychewaves.pl/" target="_blank" rel="noopener">Obserwuj, żeby nie przegapić zapisów</a>
+        <a class="btn" href="#talia">Wylosuj pytanie</a>
+      </div>
       </div>
       <div class="fala-grafika">
+        <p class="fala-dymek">Przy tym stole nikt nie musi wymyślać tematów.</p>
         <svg class="fala-stol" viewBox="0 0 400 400" role="img" aria-label="Okrągły stół z dziesięcioma talerzami, na środku karty z pytaniami">
           <defs><radialGradient id="blat" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#24456E"/><stop offset="1" stop-color="#16304F"/></radialGradient></defs>
           <circle cx="200" cy="200" r="168" fill="#fff" opacity=".7"/>
@@ -106,40 +111,64 @@ const faq = [
     </div>
   </section>
 
-  <section>
-    <div class="wrap">
-      <p class="eyebrow">Przebieg</p>
-      <h2 class="h-sec">Jak wygląda wieczór</h2>
-      <ol class="fala-plan">
-        {wieczor.map(([czas, t, o]) => <li><time>{czas}</time><div><h3>{t}</h3><p>{o}</p></div></li>)}
-      </ol>
+  <section class="fala-menu-sek">
+    <div class="wrap fala-menu-uklad">
+      <div>
+        <h2 class="fala-menu-tyt">Menu wieczoru</h2>
+        <p class="fala-menu-pod">ok. 3,5 godziny, bez alkoholu</p>
+        <ol class="fala-menu">
+          {wieczor.map(([kurs, czas, t, o]) => (
+            <li><span class="fala-kurs">{kurs}</span><div><h3>{t}</h3><p>{o}</p></div><time>{czas}</time></li>
+          ))}
+        </ol>
+      </div>
+      <aside class="fala-rezerwacja" aria-label="Najbliższy wieczór">
+        <p class="eyebrow">Najbliższy wieczór</p>
+        <h3>Pierwsze kolacje w 2027</h3>
+        <p>Termin i miejsce podamy razem z zapisami.</p>
+        <p class="fala-cena">Cena wkrótce</p>
+        <p>W cenie: wykład z ćwiczeniami, składniki, kolacja i pakiet startowy.</p>
+        <div class="fala-rez-dol">
+          <a class="btn primary" href="https://www.instagram.com/psychewaves.pl/" target="_blank" rel="noopener">Daj znać, że chcesz przyjść</a>
+          <img src="/placebo/h3-usmiech.webp" width="96" height="96" alt="" loading="lazy">
+        </div>
+      </aside>
     </div>
   </section>
 
-  <section class="tight fala-mgla">
-    <div class="wrap">
-      <p class="eyebrow">Talia pytań Placebo</p>
-      <h2 class="h-sec">Trzy rundy, jedna karta na osobę</h2>
-      <p class="muted" style="margin-top:10px;max-width:62ch">W każdej rundzie wyciągasz jedną kartę i czytasz ją na głos. Zawsze możesz powiedzieć „pas”.</p>
-      <ul class="fala-karty">
-        {karty.map(([mina, runda, pytanie], i) => (
-          <li>
-            <img src={`/placebo/${mina}.webp`} width="84" height="84" alt="" loading="lazy">
-            <span class="fala-runda">Runda {i + 1}: {runda}</span>
-            <p>{pytanie}</p>
-          </li>
+  <section class="tight fala-graj">
+    <div class="wrap fala-graj-uklad">
+      <div class="fala-pole" id="talia">
+        <p class="eyebrow">Wypróbuj talię</p>
+        <h2 class="h-sec">Wylosuj kartę</h2>
+        <p class="muted" style="margin-top:8px">Trzy rundy, w każdej jedna karta na osobę. Zawsze możesz powiedzieć „pas”.</p>
+        <div class="fala-losuj" data-losuj>
+          <div class="fala-rewers" aria-hidden="true"><img src="/placebo/h4-zdziwienie.webp" width="110" height="110" alt="" loading="lazy"></div>
+          <div class="fala-awers" aria-live="polite">
+            {karty.map(([mina, runda, pytanie], i) => (
+              <div class="fala-karta" data-karta hidden={i > 0}>
+                <span class="fala-runda">Runda {i + 1} · {runda}</span>
+                <p>{pytanie}</p>
+              </div>
+            ))}
+            <button type="button" class="btn fala-losuj-btn" data-dalej>Losuj dalej</button>
+          </div>
+        </div>
+      </div>
+      <div class="fala-pole">
+        <p class="eyebrow">Wybierz stół</p>
+        <h2 class="h-sec">Ten sam wieczór, różne stoły</h2>
+        <p class="muted" style="margin-top:8px">Stoły różnią się tym, kto przy nich siada, tematami rozmów i daniami.</p>
+        <div class="fala-zakladki" role="group" aria-label="Stoły" data-zakladki hidden>
+          {edycje.map(([t], i) => <button type="button" class="fala-zakl" aria-pressed={i === 0 ? 'true' : 'false'} data-zakl={i}>{t.split(' · ')[0]}</button>)}
+        </div>
+        {edycje.map(([t, o, korzysci], i) => (
+          <div class="fala-stol-opis" data-panel={i}>
+            <h3>{t}</h3>
+            <p>{o}</p>
+            <ul class="plain">{korzysci.map((k) => <li>{k}</li>)}</ul>
+          </div>
         ))}
-      </ul>
-    </div>
-  </section>
-
-  <section class="tight">
-    <div class="wrap">
-      <p class="eyebrow">Edycje</p>
-      <h2 class="h-sec">Ten sam wieczór, różne stoły</h2>
-      <p class="muted" style="margin-top:10px;max-width:62ch">Przebieg jest zawsze ten sam, a stoły różnią się tym, kto przy nich siada, tematami rozmów i daniami.</p>
-      <div class="principles">
-        {edycje.map(([t, o, korzysci]) => <div class="fala-stol-opis"><h3>{t}</h3><p>{o}</p><ul class="plain">{korzysci.map((k) => <li>{k}</li>)}</ul></div>)}
       </div>
     </div>
   </section>
@@ -184,10 +213,43 @@ const faq = [
       <div class="fala-faq">
         {faq.map(([p, o]) => <details><summary>{p}</summary><p>{o}</p></details>)}
       </div>
-      <div class="btns" style="margin-top:28px">
-        <a class="btn primary" href="https://www.instagram.com/psychewaves.pl/" target="_blank" rel="noopener">Obserwuj, żeby nie przegapić zapisów</a>
-        <a class="btn" href="/projekty/">Wszystkie projekty</a>
-      </div>
     </div>
   </section>
+
+  <section class="fala-cta">
+    <div class="wrap fala-cta-uklad">
+      <div>
+        <h2>Pierwsze wieczory w 2027</h2>
+        <p>Obserwuj @psychewaves.pl, a dowiesz się o zapisach jako jedna z pierwszych osób.</p>
+      </div>
+      <a class="btn fala-cta-btn" href="https://www.instagram.com/psychewaves.pl/" target="_blank" rel="noopener">Obserwuj na Instagramie</a>
+    </div>
+  </section>
+
+<script>
+  // Losowanie karty: kolejna karta z talii (bez JS widać pierwszą).
+  document.querySelectorAll<HTMLElement>('[data-losuj]').forEach((box) => {
+    const karty = [...box.querySelectorAll<HTMLElement>('[data-karta]')];
+    let i = 0;
+    box.querySelector('[data-dalej]')?.addEventListener('click', () => {
+      karty[i].hidden = true;
+      i = (i + 1) % karty.length;
+      karty[i].hidden = false;
+      box.classList.remove('obrot'); void box.offsetWidth; box.classList.add('obrot');
+    });
+  });
+  // Wybór stołu: bez JS widać wszystkie opisy.
+  document.querySelectorAll<HTMLElement>('[data-zakladki]').forEach((grupa) => {
+    const pole = grupa.parentElement!;
+    const panele = [...pole.querySelectorAll<HTMLElement>('[data-panel]')];
+    const przyciski = [...grupa.querySelectorAll<HTMLButtonElement>('[data-zakl]')];
+    const pokaz = (n: number) => {
+      panele.forEach((p, j) => (p.hidden = j !== n));
+      przyciski.forEach((b, j) => b.setAttribute('aria-pressed', String(j === n)));
+    };
+    grupa.hidden = false;
+    przyciski.forEach((b, j) => b.addEventListener('click', () => pokaz(j)));
+    pokaz(0);
+  });
+</script>
 </Base>
